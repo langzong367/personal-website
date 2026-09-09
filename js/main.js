@@ -12,7 +12,26 @@ const portrait = document.querySelector('.hero-portrait img');
 const veil = document.querySelector('.hero-veil');
 const corners = [...document.querySelectorAll('.hero-corner')];
 const signature = document.querySelector('.hero-signature');
-const signatureText = signature.querySelector('span');
+const inkPaths = [...signature.querySelectorAll('[data-ink]')];
+const inkLengths = inkPaths.map(path => path.getTotalLength());
+inkPaths.forEach((path, i) => {
+  path.style.strokeDasharray = inkLengths[i];
+  path.style.strokeDashoffset = inkLengths[i];
+});
+const inkTotal = inkLengths.reduce((sum, length) => sum + length, 0);
+const signatureImage = signature.querySelector('image');
+function writeSignature(progress) {
+  const amount = clamp((progress - .3) / .55);
+  let remaining = amount * inkTotal;
+  inkPaths.forEach((path, i) => {
+    const stroke = clamp(remaining / inkLengths[i]);
+    const eased = stroke - Math.sin(stroke * 2 * Math.PI) * .045;
+    path.style.strokeDashoffset = inkLengths[i] * (1 - eased);
+    remaining -= inkLengths[i];
+  });
+  if (amount === 1) signatureImage.removeAttribute('mask');
+  else signatureImage.setAttribute('mask', 'url(#signature-ink)');
+}
 const scrollProgress = document.querySelector('.scroll-progress');
 const projectCards = [...document.querySelectorAll('.project-card')];
 let framePending = false;
@@ -188,7 +207,7 @@ function renderScroll() {
   const heroRect = hero.getBoundingClientRect();
   const travel = Math.max(1, heroRect.height - heroStage.offsetHeight);
   const p = motion.matches ? 0 : clamp(-heroRect.top / travel);
-  const q = clamp(p / .88);
+  const q = clamp(p / .3);
   const nextCardTops = projectCards.map((_, i) => projectCards[i + 1]?.getBoundingClientRect().top ?? Infinity);
   const mosaicProgress = mosaics.map(({ element }) => motion.matches ? 1 : clamp((height * .92 - element.getBoundingClientRect().top) / (height * .65)));
   const total = document.documentElement.scrollHeight - height;
@@ -203,8 +222,8 @@ function renderScroll() {
     corner.style.transform = `translateY(${18 * clamp(p / .2)}px)`;
   });
   document.querySelector('.hero-work-link').tabIndex = p > .2 ? -1 : 0;
-  signature.style.opacity = String(clamp((p - .32) / .18));
-  signatureText.style.clipPath = `inset(0 ${100 * (1 - clamp((p - .38) / .54))}% 0 0)`;
+  signature.style.opacity = String(clamp((p - .27) / .03));
+  writeSignature(p);
   projectCards.forEach((card, index) => {
     const amount = motion.matches || mobile.matches ? 0 : clamp((height * .74 - nextCardTops[index]) / (height * .5));
     card.style.setProperty('--stack-scale', 1 - amount * .035);
