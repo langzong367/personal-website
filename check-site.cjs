@@ -1,0 +1,76 @@
+// Run: PLAYWRIGHT_MODULE=/path/to/playwright node check-site.cjs [preview URL]
+const assert = require('node:assert/strict');
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+(async () => {
+  const browser = await chromium.launch({ headless: true, channel: 'chrome' });
+  const errors = [];
+  try {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('response', response => { if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`); });
+    await page.goto(process.argv[2] || 'http://127.0.0.1:8088');
+    await page.waitForTimeout(3100);
+    await page.locator('#about').scrollIntoViewIfNeeded();
+    const dotSnapshot = () => page.locator('.about-dots').evaluate(canvas => canvas.toDataURL());
+    const firstDots = await dotSnapshot();
+    await page.waitForTimeout(600);
+    assert.notEqual(await dotSnapshot(), firstDots, 'Dot field should move');
+    assert.equal(await page.locator('.capability-stage').getAttribute('data-renderer'), 'three');
+    await page.locator('.capability-stage').scrollIntoViewIfNeeded();
+    await page.locator('.next').click();
+    await page.waitForTimeout(900);
+    assert.equal(await page.locator('#capability-index').innerText(), '02');
+    await page.locator('.previous').click();
+    await page.waitForTimeout(900);
+    assert.equal(await page.locator('#capability-index').innerText(), '01');
+    const stage = await page.locator('.capability-stage').boundingBox();
+    await page.mouse.move(stage.x + stage.width / 2, stage.y + stage.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(stage.x + stage.width / 2 - 320, stage.y + stage.height / 2, { steps: 12 });
+    await page.mouse.up();
+    await page.waitForTimeout(900);
+    assert.equal(await page.locator('#capability-index').innerText(), '02');
+    for (const id of await page.locator('[data-open-case]').evaluateAll(nodes => nodes.map(node => node.dataset.openCase))) {
+      const opener = page.locator(`[data-open-case="${id}"]`);
+      await opener.click();
+      assert.equal(await page.locator(`#${id}`).evaluate(dialog => dialog.open), true);
+      await page.locator(`#${id} img`).evaluateAll(images => Promise.all(images.map(image => { image.loading = 'eager'; return image.decode(); })));
+      await page.keyboard.press('Escape');
+      assert.equal(await opener.evaluate(element => element === document.activeElement), true);
+    }
+    for (const href of await page.locator('a[download]').evaluateAll(nodes => nodes.map(node => node.href))) {
+      assert.equal((await page.request.get(href)).status(), 200, href);
+    }
+    await page.locator('[data-lang="en"]').click();
+    assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+    await page.locator('[data-lang="zh"]').click();
+    for (const width of [1920, 1440, 768, 390, 320]) {
+      await page.setViewportSize({ width, height: width < 500 ? 844 : 1000 });
+      await page.waitForTimeout(200);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Overflow at ${width}`);
+      for (const section of ['#about', '#capabilities', '#projects', '#contact']) {
+        await page.locator(section).scrollIntoViewIfNeeded();
+        await page.waitForTimeout(300);
+      }
+    }
+    await page.locator('.letter-cell').nth(1).click();
+    assert.equal(await page.locator('.letter-cell').nth(1).getAttribute('aria-expanded'), 'true');
+    await page.locator('.capability-stage').scrollIntoViewIfNeeded();
+    await page.locator('.next').click();
+    await page.waitForTimeout(800);
+    assert.equal(await page.locator('.capability-stage').getAttribute('data-renderer'), 'native');
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.waitForTimeout(300);
+    assert.ok(await page.locator('.capability-card').first().evaluate(card => card.style.transform.includes('matrix3d')));
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.reload();
+    assert.equal(await page.locator('.loading-mask').count(), 0);
+    await page.locator('#about').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(100);
+    const stillDots = await dotSnapshot();
+    await page.waitForTimeout(200);
+    assert.equal(await dotSnapshot(), stillDots, 'Reduced-motion dot field should stay still');
+    assert.deepEqual(errors, []);
+    console.log('PASS: responsive layouts, 3D arrows/drag, mobile fallback, four dialogs, images, downloads, language, reduced motion; no page errors or failed requests.');
+  } finally { await browser.close(); }
+})().catch(error => { console.error(error); process.exitCode = 1; });

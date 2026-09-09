@@ -2,719 +2,228 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>孙子童 / SUN ZITONG — 产品经理 & UI/UX设计师</title>
-  <meta name="description" content="孙子童个人作品集 - 产品经理、UI/UX设计师、AI应用实践者">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4f0">
+  <title>孙子童 / SUN ZITONG · 产品与体验设计</title>
+  <meta name="description" content="孙子童，6年+产品与UI/UX经验。金融跨端体验、复杂B端系统、AI辅助设计。精选掌上银行家、首创安全生产、MTS质检与邮e助案例。">
+  <link rel="icon" href="assets/portrait-2026.jpg" type="image/jpeg">
+  <link rel="preload" href="assets/fonts/space-grotesk-bold.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js"}}</script>
+  <noscript><style>.loading-mask{display:none}.hero{height:auto!important}.hero-stage{position:relative!important}.hero-media{clip-path:none!important}.hero-marquee,.hero-signature{display:none}.letter-detail{opacity:1!important;transform:none!important}.letter-cell{min-height:260px}.letter-glyph{opacity:.1!important}.mobile-menu{display:flex!important}.menu-toggle{display:none!important}</style></noscript>
 </head>
 <body>
-
-  <!-- 加载动画 -->
-  <div class="loader" id="loader">
-    <div class="loader-content">
-      <div class="loader-logo">SZT</div>
-      <div class="loader-bar">
-        <div class="loader-progress"></div>
+  <a class="skip-link" href="#about" data-en="Skip to content">跳到主要内容</a>
+  <div class="loading-mask" aria-hidden="true"><div class="loading-logo"><span>S</span><span>Z</span><span>T</span></div><div class="loading-initial">S</div><p>PRODUCT · EXPERIENCE · AI</p></div>
+  <canvas id="ambient-field" aria-hidden="true"></canvas>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <header class="site-header" id="site-header">
+    <a class="brand" href="#home" aria-label="孙子童，返回首页"><span>S</span><span>U</span><span>N</span><span>Z</span><span>I</span><span>T</span><span>O</span><span>N</span><span>G</span><b>.</b></a>
+    <div class="header-controls"><div class="language-switch" role="group" aria-label="语言 / Language"><button type="button" data-lang="zh" aria-pressed="true">CN</button><span aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false">EN</button></div><button class="icon-button menu-toggle" type="button" aria-label="打开导航" aria-controls="site-menu" aria-expanded="false" title="导航"><i data-lucide="menu"></i></button></div>
+    <nav class="mobile-menu" id="site-menu" aria-label="主导航"><a href="#about" data-en="About">关于</a><a href="#capabilities" data-en="Capabilities">能力</a><a href="#projects" data-en="Work">项目</a><a href="#experience" data-en="Experience">经历</a><a href="#contact" data-en="Contact">联系</a></nav>
+  </header>
+  <main>
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-stage">
+        <div class="hero-marquee" aria-hidden="true"><div class="marquee-row"><div><span>DESIGNING CLARITY · SUN ZITONG · PRODUCT EXPERIENCE · </span><span>DESIGNING CLARITY · SUN ZITONG · PRODUCT EXPERIENCE · </span></div></div><div class="marquee-row reverse"><div><span>FROM COMPLEXITY TO CLARITY · HUMAN + AI · </span><span>FROM COMPLEXITY TO CLARITY · HUMAN + AI · </span></div></div></div>
+        <div class="hero-media"><div class="hero-portrait"><img src="assets/portrait-2026.jpg" alt="孙子童，佩戴眼镜、身穿黑色上衣" width="1086" height="1448" fetchpriority="high"></div><div class="hero-veil" aria-hidden="true"></div><div class="hero-corner hero-left"><p>PRODUCT &amp; UX DESIGNER</p><h1 id="hero-title">孙子童<span>SUN ZITONG</span></h1></div><div class="hero-corner hero-right"><span class="accent-line" aria-hidden="true"></span><p data-en="Designing clarity.">将复杂业务，</p><p data-en="Building what matters.">转译为清晰体验。</p><a class="hero-work-link" href="#projects" data-en="Selected work ↗">精选项目 ↗</a></div></div>
+        <div class="hero-signature" aria-hidden="true"><span>Sun Zitong</span></div>
+        <a class="hero-peek" href="#about"><span>01 / ABOUT ME</span><i data-lucide="arrow-down" aria-hidden="true"></i><span>DESIGN × PRODUCT × AI</span></a>
       </div>
-      <div class="loader-text">LOADING...</div>
-    </div>
-  </div>
-
-  <!-- 导航栏 -->
-  <nav class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="#home" class="nav-logo">
-        <span class="logo-text">SZT</span>
-      </a>
-      <button class="nav-toggle" id="navToggle" aria-label="菜单">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-menu" id="navMenu">
-        <li><a href="#about" class="nav-link">关于</a></li>
-        <li><a href="#skills" class="nav-link">技能</a></li>
-        <li><a href="#experience" class="nav-link">经历</a></li>
-        <li><a href="#projects" class="nav-link">项目</a></li>
-        <li><a href="#tools" class="nav-link">工具</a></li>
-        <li><a href="#contact" class="nav-link">联系</a></li>
-      </ul>
-      <div class="nav-social">
-        <a href="https://github.com/langzong367" target="_blank" class="social-icon" aria-label="GitHub">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-        </a>
-        <a href="https://behance.net" target="_blank" class="social-icon" aria-label="Behance">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988H0V5.021h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zM3 11h3.584c2.508 0 2.906-3-.312-3H3v3zm3.391 3H3v3.016h3.341c3.055 0 2.868-3.016.05-3.016z"/></svg>
-        </a>
+    </section>
+    <section class="about section" id="about" aria-labelledby="about-title">
+      <div class="section-heading"><h2 id="about-title" data-reveal-title>ABOUT ME</h2><p data-reveal data-en="Understand the business. Design for people. Follow through.">理解业务，关注使用者，让设计真正落地。</p></div>
+      <div class="letter-grid" aria-label="DESIGN 六个设计视角">
+        <button class="letter-cell" type="button" aria-expanded="false" aria-label="D，Design，设计"><span class="letter-glyph" aria-hidden="true">D</span><span class="letter-detail"><span class="letter-word"><small>01</small> Design</span><span class="letter-copy"><strong data-en="Make the complex understandable.">让复杂，变得可理解。</strong><span data-en="From business rules to interface details, clarity comes before decoration.">从业务规则到界面细节，先让用户理解，再谈视觉表达。</span><em data-en="Less, but better. · Dieter Rams">“好的设计，是尽可能少的设计。” · Dieter Rams</em></span></span></button>
+        <button class="letter-cell" type="button" aria-expanded="false" aria-label="E，Empathy，共情"><span class="letter-glyph" aria-hidden="true">E</span><span class="letter-detail"><span class="letter-word"><small>02</small> Empathy</span><span class="letter-copy"><strong data-en="Start with the person doing the work.">从真实的使用者出发。</strong><span data-en="Understand tasks, environments and constraints before drawing a screen.">理解任务、场景与限制，关注使用者怎样完成工作，而不只是页面怎样好看。</span><em data-en="Design is how it works. · Steve Jobs">“设计关乎它如何运作。” · Steve Jobs</em></span></span></button>
+        <button class="letter-cell" type="button" aria-expanded="false" aria-label="S，Systems，系统"><span class="letter-glyph" aria-hidden="true">S</span><span class="letter-detail"><span class="letter-word"><small>03</small> Systems</span><span class="letter-copy"><strong data-en="Connect the whole journey.">把局部放回完整流程。</strong><span data-en="Roles, permissions, states and components work together across devices.">角色、权限、状态与组件彼此关联，让跨端体验保持一致。</span><em data-en="Creativity is connecting things. · Steve Jobs">“创造力只是把事物连接起来。” · Steve Jobs</em></span></span></button>
+        <button class="letter-cell" type="button" aria-expanded="false" aria-label="I，Insight，洞察"><span class="letter-glyph" aria-hidden="true">I</span><span class="letter-detail"><span class="letter-word">Insight <small>04</small></span><span class="letter-copy"><strong data-en="Turn observations into decisions.">让观察成为设计判断。</strong><span data-en="Use research and workflow analysis to explain what changes, and why.">从研究与流程分析中识别问题，说明改什么，也说明为什么这样改。</span><em data-en="Invent the future. · Alan Kay">“预测未来最好的方式，就是创造它。” · Alan Kay</em></span></span></button>
+        <button class="letter-cell" type="button" aria-expanded="false" aria-label="G，Growth，成长"><span class="letter-glyph" aria-hidden="true">G</span><span class="letter-detail"><span class="letter-word">Growth <small>05</small></span><span class="letter-copy"><strong data-en="Keep learning through making.">在实践中拓展能力。</strong><span data-en="Use AI to explore and prototype, with human judgment in the loop.">把 AI 用于探索、原型与检查，让设计判断更快进入可以验证的产品。</span><em data-en="Advanced technology can feel like magic. · Arthur C. Clarke">“任何足够先进的技术，都与魔法无异。” · Arthur C. Clarke</em></span></span></button>
+        <button class="letter-cell" type="button" aria-expanded="false" aria-label="N，Next，下一步"><span class="letter-glyph" aria-hidden="true">N</span><span class="letter-detail"><span class="letter-word">Next <small>06</small></span><span class="letter-copy"><strong data-en="Finish the work beyond the mockup.">设计交付，不是终点。</strong><span data-en="Stay involved in implementation, review details and learn from feedback.">持续跟进研发、体验走查与反馈，让设计在真实使用中不断完善。</span><em data-en="There is still much to be done. · Alan Turing">“前方仍有许多工作要做。” · Alan Turing</em></span></span></button>
       </div>
-    </div>
-  </nav>
-
-  <!-- Hero 区域 -->
-  <section class="hero" id="home">
-    <div class="hero-bg">
-      <div class="hero-grid"></div>
-      <div class="hero-glow"></div>
-      <div class="hero-noise"></div>
-    </div>
-
-    <div class="hero-content">
-      <div class="hero-avatar">
-        <img src="个人照片2_compressed.jpg" alt="孙子童" class="avatar-img">
+      <div class="profile-line" data-reveal><p data-en="6+ years across enterprise and financial products. Currently Product Manager & UI/UX Designer at Beijing Capital Eco-Environment Group.">6 年+复杂 B 端与金融产品经验。现任首创环保集团产品经理兼 UI/UX 设计师，连接需求、交互视觉与研发落地。</p><a class="text-link" href="downloads/resume-2026.docx" download><span data-en="RESUME · DOCX">个人简历 · DOCX</span><i data-lucide="arrow-down-to-line" aria-hidden="true"></i></a></div>
+    </section>
+    <section class="capabilities section" id="capabilities" aria-labelledby="capabilities-title">
+      <div class="section-heading"><h2 id="capabilities-title" data-reveal-title>WHAT I CAN DO</h2><p data-reveal data-en="Business logic, cross-device experiences and hands-on delivery.">从业务逻辑、跨端体验到设计交付，处理复杂产品的完整链路。</p></div>
+      <div class="capability-stage" id="capability-stage" role="region" aria-roledescription="carousel" aria-label="专业能力">
+        <button class="carousel-arrow previous icon-button" type="button" aria-label="上一项能力" title="上一项"><i data-lucide="chevron-left"></i></button>
+        <div class="capability-list" id="capability-list">
+          <button class="capability-card" type="button" data-capability="0" aria-pressed="true"><span class="card-no">01</span><i data-lucide="route" class="capability-icon" aria-hidden="true"></i><h3 data-en="Product strategy">产品策略</h3><p data-en="Turn business goals, user needs and constraints into priorities, structure and a workable product plan.">把业务目标、用户诉求与限制条件，转为明确的需求优先级、信息架构和产品规划。</p><span class="card-tags">Research · Requirements · Strategy</span></button>
+          <button class="capability-card" type="button" data-capability="1" aria-pressed="false"><span class="card-no">02</span><i data-lucide="workflow" class="capability-icon" aria-hidden="true"></i><h3 data-en="Enterprise UX">复杂 B 端体验</h3><p data-en="Make role-based workspaces, permission models and approval workflows easier to understand and use.">梳理多角色、权限、审批与业务状态，让工作台和管理后台清晰、可理解、可操作。</p><span class="card-tags">Roles · Permissions · Workflow</span></button>
+          <button class="capability-card" type="button" data-capability="2" aria-pressed="false"><span class="card-no">03</span><i data-lucide="panels-top-left" class="capability-icon" aria-hidden="true"></i><h3 data-en="Cross-device design">跨端体验设计</h3><p data-en="Share business logic across PC, Pad and App while adapting each experience to its context.">共享业务逻辑，按场景分配 PC、Pad 和 App 的任务，不把同一页面简单等比缩放。</p><span class="card-tags">PC · Pad · Mobile</span></button>
+          <button class="capability-card" type="button" data-capability="3" aria-pressed="false"><span class="card-no">04</span><i data-lucide="blocks" class="capability-icon" aria-hidden="true"></i><h3 data-en="Design systems">设计系统</h3><p data-en="Create reusable components, interaction rules and delivery standards with engineering partners.">与研发共建组件、交互规则和交付规范，让表单、表格、弹窗与状态反馈保持一致。</p><span class="card-tags">Components · Guidelines · Handoff</span></button>
+          <button class="capability-card" type="button" data-capability="4" aria-pressed="false"><span class="card-no">05</span><i data-lucide="chart-no-axes-combined" class="capability-icon" aria-hidden="true"></i><h3 data-en="Data experiences">数据产品与适老化</h3><p data-en="Organize dense metrics into readable dashboards, with attention to legibility and reachability.">在有限屏幕中组织高密度指标，兼顾信息层级、图表辨识度与中高龄用户的操作可达性。</p><span class="card-tags">Dashboard · Hierarchy · Accessibility</span></button>
+          <button class="capability-card" type="button" data-capability="5" aria-pressed="false"><span class="card-no">06</span><i data-lucide="code-xml" class="capability-icon" aria-hidden="true"></i><h3 data-en="AI-assisted making">AI 辅助设计与实现</h3><p data-en="Use AI to explore, prototype and check work. Keep business decisions and final review with people.">通过 AI 辅助探索、原型与质量检查，用 Codex 实现可操作页面，保留人的业务判断与最终验收。</p><span class="card-tags">Codex · Prototype · Human Review</span></button>
+        </div>
+        <button class="carousel-arrow next icon-button" type="button" aria-label="下一项能力" title="下一项"><i data-lucide="chevron-right"></i></button>
+      </div><div class="carousel-position" aria-live="polite"><span id="capability-index">01</span><span>/ 06</span></div>
+    </section>
+    <section class="projects section" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading"><h2 id="projects-title" data-reveal-title>WHAT I HAVE DONE</h2><p data-reveal data-en="Four projects. Different contexts. The same pursuit of clarity.">四个项目，四种业务场景。同样关注清晰、连贯与可落地。</p></div>
+      <div class="project-stack">
+        <article class="project-card" style="--index:0"><span class="project-number">01</span><div class="project-card-body"><p class="eyebrow">FINTECH · CROSS-DEVICE EXPERIENCE</p><h3 data-en="Palm Banker · One workflow, three devices">掌上银行家 · 一条任务链，三种终端</h3><p data-en="Organize customer information, metrics and communication around a wealth manager's workflow. PC for deep work, Pad for meetings, App for quick responses.">把分散的客户、指标与沟通入口，组织为理财经理的连续工作流。PC 深度处理，Pad 面谈协同，App 快速响应；共享业务对象，按场景重构信息层级与操作路径。</p><button class="text-link" type="button" data-open-case="case-palm-banker"><span data-en="View case study (CN)">查看项目</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></button><div class="project-meta">PC · Pad · App <span data-en="UI/UX Designer">UI/UX 设计师</span></div></div></article>
+        <article class="project-card" style="--index:1"><span class="project-number">02</span><div class="project-card-body"><p class="eyebrow">ENTERPRISE · SAFETY MANAGEMENT</p><h3 data-en="Safety 3.0 · Clear collaboration at scale">首创安全生产 3.0 · 复杂组织，清晰协同</h3><p data-en="A safety platform for group, division and subsidiary teams. Connect business rules, permissions and everyday operations through product planning and UI/UX design.">面向集团、事业部与子公司的安全管理平台。兼任产品经理与 UI/UX 设计师，承担需求梳理、信息架构、交互视觉与研发验收，连接专业安全规则、权限配置和一线操作。</p><button class="text-link" type="button" data-open-case="case-safety"><span data-en="View case study (CN)">查看项目</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></button><div class="project-meta">Roles · Permissions · Workflow <span>2025.02 — <span data-en="Present">至今</span></span></div></div></article>
+        <article class="project-card" style="--index:2"><span class="project-number">03</span><div class="project-card-body"><p class="eyebrow">FINTECH · QUALITY CONTROL</p><h3 data-en="MTS · Quality control as a coherent workflow">MTS 远程银行质检 · 让质检回到工作流</h3><p data-en="Connect quality searches, scoring and feedback. Reorganize key interactions and information architecture to reduce the mental cost of switching between tools and records.">围绕质检检索、评分与反馈协作，梳理信息架构和高频操作。把分散的系统与台账协作放回完整流程，通过模板、清晰层级与一致规范减少重复理解和录入。</p><button class="text-link" type="button" data-open-case="case-mts"><span data-en="View case study (CN)">查看项目</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></button><div class="project-meta">Quality Control · Interaction · System <span data-en="UI/UX Designer">UI/UX 设计师</span></div></div></article>
+        <article class="project-card" style="--index:3"><span class="project-number">04</span><div class="project-card-body"><p class="eyebrow">MOBILE DATA · ACCESSIBILITY</p><h3 data-en="Youe · Make mobile data easier to read">邮 e 助 · 让移动数据更易读</h3><p data-en="A mobile dashboard for banking operations. Reorganize metric hierarchy, charts and navigation, with attention to legibility and access for older users.">服务银行经营管理场景，重新组织指标层级、图表与操作入口，兼顾中高龄用户的信息识别与操作可达性。从原型到 UI 规范、标注交付和上线前测试，持续打磨移动数据体验。</p><button class="text-link" type="button" data-open-case="case-youe"><span data-en="View case study (CN)">查看项目</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></button><div class="project-meta">Mobile · Data Visualization · Accessibility <span>2021.10 — 2023.01</span></div></div></article>
       </div>
-      <div class="hero-name">
-        <h1 class="name-cn">孙子童</h1>
-        <span class="name-divider">/</span>
-        <h1 class="name-en">SUN ZITONG</h1>
+    </section>
+    <section class="experience section" id="experience" aria-labelledby="experience-title">
+      <div class="section-heading compact"><h2 id="experience-title" data-reveal-title>EXPERIENCE</h2><p data-reveal data-en="From interface design to end-to-end product work.">从界面设计走向完整的产品体验。</p></div>
+      <div class="experience-list" data-reveal><div><time>2025.02 — <span data-en="Present">至今</span></time><h3 data-en="Beijing Capital Eco-Environment Group">首创环保集团</h3><p data-en="Product Manager / UI/UX Designer">产品经理兼 UI/UX 设计师</p></div><div><time>2023.02 — 2024.12</time><h3 data-en="Yusys Technologies">北京宇信科技有限公司</h3><p>UI/UX <span data-en="Designer">设计师</span></p></div><div><time>2021.10 — 2023.01</time><h3 data-en="Shanghai Yitong Technology">上海屹通科技有限公司</h3><p>UI/UX <span data-en="Designer">设计师</span></p></div><div><time>2020.03 — 2021.09</time><h3 data-en="Beijing Haibo Unmanned Ship Technology">北京海舶无人船科技有限公司</h3><p>UI/UX <span data-en="Designer">设计师</span></p></div></div>
+      <p class="education" data-reveal><span data-en="Hebei Agricultural University · Bachelor's degree">河北农业大学 · 本科</span><span>2015.09 — 2019.06</span></p>
+    </section>
+    <section class="collaborators section" id="tools" aria-labelledby="tools-title">
+      <div class="section-heading"><h2 id="tools-title" data-reveal-title>COLLABORATORS</h2><p data-reveal data-en="The tools I work with. The decisions I keep.">协作工具各有所长，设计判断仍由我负责。</p></div>
+      <div class="tool-group-label" data-reveal>[ AI PARTNERS ]</div><div class="tool-grid">
+        <article class="tool-card" data-reveal data-tilt><div class="tool-top"><i data-lucide="sparkles" aria-hidden="true"></i><span>[ AI ]</span></div><h3>Claude</h3><h4 data-en="Thinking partner">思路梳理</h4><p data-en="Discuss requirements, organize information and compare possible approaches.">讨论需求、整理信息与比较方案，为设计判断准备更清晰的依据。</p><small>Research · Structure · Strategy</small></article>
+        <article class="tool-card" data-reveal data-tilt><div class="tool-top"><i data-lucide="terminal" aria-hidden="true"></i><span>[ AI ]</span></div><h3>Codex</h3><h4 data-en="From design to working code">前端实现</h4><p data-en="Build interactive prototypes. I define the goals, review the work and validate the result.">把设计变成可以操作的原型；我定义目标、审查实现并完成验收。</p><small>Frontend · Prototype · Review</small></article>
+        <article class="tool-card" data-reveal data-tilt><div class="tool-top"><i data-lucide="scan-text" aria-hidden="true"></i><span>[ AI ]</span></div><h3>Gemini</h3><h4 data-en="Information and alternatives">信息辅助</h4><p data-en="Assist with text, summaries and alternative perspectives, then verify the sources.">辅助处理文本、摘要与多角度探索，输出需要再经过来源核对。</p><small>Text · Summary · Exploration</small></article>
+        <article class="tool-card" data-reveal data-tilt><div class="tool-top"><i data-lucide="image" aria-hidden="true"></i><span>[ AI ]</span></div><h3>Midjourney</h3><h4 data-en="Visual exploration">视觉探索</h4><p data-en="Explore visual directions before refining a final design.">用于图像方向与风格参考的探索，再由设计判断完成筛选和精修。</p><small>Concept · Image · Direction</small></article>
+      </div><div class="tool-group-label" data-reveal>[ CRAFT + INFRASTRUCTURE ]</div><div class="tool-grid">
+        <article class="tool-card" data-reveal data-tilt><div class="tool-top"><i data-lucide="figma" aria-hidden="true"></i><span>[ DESIGN ]</span></div><h3>Figma</h3><h4 data-en="Experience and components">体验与组件</h4><p data-en="Connect flows, visual design and reusable components in a shared design workspace.">承载流程、视觉与组件规范，让交互方案能被讨论、复用与交付。</p><small>UI · Components · Handoff</small></article>
+        <article class="tool-card" data-reveal data-tilt><div class="tool-top"><i data-lucide="pen-tool" aria-hidden="true"></i><span>[ DESIGN ]</span></div><h3>Sketch / Axure</h3><h4 data-en="Interface and interaction">界面与原型</h4><p data-en="Make information architecture, detailed screens and interaction logic tangible.">把信息架构、页面细节与交互逻辑落实为可评审的设计与原型。</p><small>Interface · Prototype · Flow</small></article>
+        <article class="tool-card" data-reveal data-tilt><div class="tool-top"><i data-lucide="crop" aria-hidden="true"></i><span>[ CRAFT ]</span></div><h3>Photoshop</h3><h4 data-en="Image craft">图像精修</h4><p data-en="Refine cutouts, color and image details within a consistent visual system.">处理抠图、调色与细节修整，让图像素材进入一致的视觉表达。</p><small>Retouch · Color · Composite</small></article>
+        <article class="tool-card" data-reveal data-tilt><div class="tool-top"><i data-lucide="github" aria-hidden="true"></i><span>[ INFRA ]</span></div><h3>GitHub</h3><h4 data-en="Versions and collaboration">版本与协作</h4><p data-en="Manage versions and explore tools while keeping changes reviewable and traceable.">管理项目版本、探索工具与协作方式，让实现过程可追踪、可回看。</p><small>Version · Tools · Collaboration</small></article>
       </div>
-      <div class="hero-roles">
-        <span class="role-item">产品经理</span>
-        <span class="role-dot">·</span>
-        <span class="role-item">UI/UX设计师</span>
-        <span class="role-dot">·</span>
-        <span class="role-item">AI应用实践者</span>
-      </div>
-      <div class="hero-cta">
-        <a href="#projects" class="btn btn-primary">
-          <span class="btn-text">探索作品</span>
-          <span class="btn-arrow">→</span>
-          <div class="btn-float-card">
-            <img src="邮e助项目_compressed.jpg" alt="Yoloful 小家电 App" loading="lazy">
-            <div class="btn-float-card-text">Yoloful 小家电 App</div>
-          </div>
-        </a>
-        <a href="#contact" class="btn btn-ghost">联系我</a>
-      </div>
-    </div>
-
-    <div class="hero-scroll">
-      <span class="scroll-text">SCROLL</span>
-      <div class="scroll-line"></div>
-    </div>
-  </section>
-
-  <!-- Role 区域 -->
-  <section class="section role-section" id="role">
-    <div class="container">
-      <div class="role-grid">
-        <div class="role-card">
-          <div class="role-number">01</div>
-          <h3 class="role-title">产品经理</h3>
-          <p class="role-desc">全链路产品规划与设计，从需求分析到策略推动，原型设计、交互设计及视觉落地的全生命周期管理。</p>
+    </section>
+    <section class="contact section" id="contact" aria-labelledby="contact-title">
+      <div class="contact-content"><div><h2 id="contact-title" data-reveal-title>LET'S BUILD<br>SOMETHING<br>MEANINGFUL.</h2><p class="contact-subtitle" data-reveal data-en="Clear experiences. Real products.">清晰的体验，真实的产品。</p></div><div class="contact-links" data-reveal>
+        <a href="mailto:zitong666@foxmail.com"><span>EMAIL</span><strong>zitong666@foxmail.com</strong><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+        <button type="button" data-copy="15612731582"><span>PHONE</span><strong>156 1273 1582</strong><i data-lucide="copy" aria-hidden="true"></i></button>
+        <button type="button" data-copy="sunzitong21"><span>WECHAT</span><strong>sunzitong21</strong><i data-lucide="copy" aria-hidden="true"></i></button>
+        <details class="qr-disclosure"><summary><span>WECHAT QR</span><strong data-en="Show QR code">查看二维码</strong><i data-lucide="qr-code" aria-hidden="true"></i></summary><img src="wechat-qr.jpg" alt="孙子童微信二维码" loading="lazy" width="280" height="280"></details>
+        <a href="downloads/resume-2026.docx" download><span>RESUME</span><strong data-en="Download · DOCX">下载简历 · DOCX</strong><i data-lucide="download" aria-hidden="true"></i></a>
+        <a href="https://github.com/langzong367" target="_blank" rel="noopener"><span>GITHUB</span><strong>langzong367</strong><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      </div></div>
+      <footer><a href="#home">© SUN ZITONG 2026</a><span>THANK YOU FOR VISITING</span><a href="#home" class="back-top" aria-label="返回顶部" title="返回顶部"><i data-lucide="arrow-up"></i></a></footer>
+    </section>
+  </main>
+  <dialog class="case-dialog" id="case-palm-banker" lang="zh-CN" aria-labelledby="case-title-palm-banker"><button class="dialog-close icon-button" type="button" aria-label="关闭案例 / Close" title="关闭 / Close"><i data-lucide="x"></i></button><div class="dialog-content"><article class="case-study" id="palm-banker">
+        <div class="project-top">
+<span>01 / FINTECH · CROSS-DEVICE</span><span>UI/UX 设计师</span>
+</div>
+        <div class="case-heading">
+<h3 id="case-title-palm-banker">掌上银行家<br>一条任务链，三种终端</h3>
+<p>把分散的客户、指标与沟通入口，组织为理财经理的连续工作流。PC 深度处理，Pad 面谈协同，App 快速响应。</p>
+</div>
+        <div class="case-preview banker-preview">
+          <a href="assets/work/new-pc-home.png" target="_blank" rel="noopener" aria-label="打开掌上银行家 PC 工作台完整界面"><img src="assets/work/new-pc-home.png" alt="PC 工作台：日程、本月指标、重要工作与数据汇总" loading="lazy" width="1440" height="1150"></a>
+          <a href="assets/work/new-mobile-workbench.png" target="_blank" rel="noopener" aria-label="打开移动工作台完整界面"><img src="assets/work/new-mobile-workbench.png" alt="掌上银行家移动工作台设计" loading="lazy"></a>
         </div>
-        <div class="role-card">
-          <div class="role-number">02</div>
-          <h3 class="role-title">UI/UX 设计师</h3>
-          <p class="role-desc">精通移动端、Web端及大屏设计规范，擅长梳理复杂场景下的业务流程，具备用户研究与痛点转化能力。</p>
-        </div>
-        <div class="role-card">
-          <div class="role-number">03</div>
-          <h3 class="role-title">AI 应用实践者</h3>
-          <p class="role-desc">深度践行AI赋能工作流，熟练掌握Claude Code、Codex等AI代码助手，通过自然语言交互完成前端开发。</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- About 区域 -->
-  <section class="section" id="about">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-number">01</span>
-        <h2 class="section-title">关于我</h2>
-        <div class="section-line"></div>
-      </div>
-      <div class="about-grid">
-        <div class="about-visual">
-          <div class="about-image">
-            <img src="个人照片1_compressed.jpg" alt="孙子童" loading="lazy">
-            <div class="image-frame"></div>
-          </div>
-        </div>
-        <div class="about-content">
-          <p class="about-text">
-            拥有6年全链路UI/UX设计经验及B端产品规划能力，精通移动端、Web端及大屏设计规范。深度践行AI赋能工作流，具备出色的Vibe Coding实践经验。
-          </p>
-          <p class="about-text">
-            熟练掌握Claude Code、Codex等AI代码助手，能通过自然语言交互完成前端逻辑搭建与网站独立开发。精通Midjourney、即梦等主流AI图像与视频生成工具，能将其无缝融入日常UI视觉输出、配图设计与创意发想环节。
-          </p>
-          <div class="about-stats">
-            <div class="stat-item">
-              <span class="stat-number">6</span>
-              <span class="stat-label">年设计经验</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-number">4</span>
-              <span class="stat-label">段工作经历</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-number">10+</span>
-              <span class="stat-label">核心项目</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Quote 区域 -->
-  <section class="section section-alt" id="quotes">
-    <div class="container">
-      <div class="quote-letters">
-        <div class="quote-letter-item" data-index="0">
-          <span class="quote-char">D</span>
-          <div class="quote-body">
-            <div class="quote-text">好的设计，是尽可能少的设计。</div>
-            <div class="quote-author">— 迪特·拉姆斯</div>
-          </div>
-        </div>
-        <div class="quote-letter-item" data-index="1">
-          <span class="quote-char">E</span>
-          <div class="quote-body">
-            <div class="quote-text">一切都应该尽可能简单，但不能更简单。</div>
-            <div class="quote-author">— 阿尔伯特·爱因斯坦</div>
-          </div>
-        </div>
-        <div class="quote-letter-item" data-index="2">
-          <span class="quote-char">S</span>
-          <div class="quote-body">
-            <div class="quote-text">至繁归于至简。</div>
-            <div class="quote-author">— 列奥纳多·达·芬奇</div>
-          </div>
-        </div>
-        <div class="quote-letter-item" data-index="3">
-          <span class="quote-char">I</span>
-          <div class="quote-body">
-            <div class="quote-text">智能是完成复杂目标的能力。</div>
-            <div class="quote-author">— 马克斯·泰格马克</div>
-          </div>
-        </div>
-        <div class="quote-letter-item" data-index="4">
-          <span class="quote-char">G</span>
-          <div class="quote-body">
-            <div class="quote-text">生成式AI是我们这一代最重要的技术趋势。</div>
-            <div class="quote-author">— 萨提亚·纳德拉</div>
-          </div>
-        </div>
-        <div class="quote-letter-item" data-index="5">
-          <span class="quote-char">N</span>
-          <div class="quote-body">
-            <div class="quote-text">设计不只是看起来怎样，更重要的是它如何运作。</div>
-            <div class="quote-author">— 史蒂夫·乔布斯</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Skills 区域 - 3D Coverflow 轮播 -->
-  <section class="section section-alt" id="skills">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-number">02</span>
-        <h2 class="section-title">核心技能</h2>
-        <div class="section-line"></div>
-      </div>
-      <div class="skills-swiper-container">
-        <div class="swiper skills-swiper">
-          <div class="swiper-wrapper">
-            <div class="swiper-slide">
-              <span class="slide-number">01</span>
-              <h3 class="slide-title">Vibe Coding 与独立开发</h3>
-              <p class="slide-desc">熟练掌握 Claude Code、Codex 等 AI 代码助手，通过自然语言交互完成前端逻辑搭建与网站独立开发。</p>
-              <div class="slide-tags">
-                <span class="pill-tag">Vibe Coding</span>
-                <span class="pill-tag">Claude Code</span>
-                <span class="pill-tag">独立开发</span>
-              </div>
-            </div>
-            <div class="swiper-slide">
-              <span class="slide-number">02</span>
-              <h3 class="slide-title">AI 视觉与创意生成</h3>
-              <p class="slide-desc">精通主流 AI 图像与视频生成工具，将其无缝融入日常 UI 视觉输出、配图设计与创意发想环节。</p>
-              <div class="slide-tags">
-                <span class="pill-tag">Midjourney</span>
-                <span class="pill-tag">即梦</span>
-                <span class="pill-tag">AIGC</span>
-              </div>
-            </div>
-            <div class="swiper-slide">
-              <span class="slide-number">03</span>
-              <h3 class="slide-title">全链路 UI/UX 设计体系</h3>
-              <p class="slide-desc">具备从需求分析到策略推动，原型设计、交互设计及视觉落地的全生命周期管理能力。</p>
-              <div class="slide-tags">
-                <span class="pill-tag">Product Design</span>
-                <span class="pill-tag">交互体验</span>
-                <span class="pill-tag">生命周期</span>
-              </div>
-            </div>
-            <div class="swiper-slide">
-              <span class="slide-number">04</span>
-              <h3 class="slide-title">B 端与复杂业务体验设计</h3>
-              <p class="slide-desc">精通 Web 端、移动端及大屏设计规范，擅长梳理复杂场景下的业务流程，具备用户研究与痛点转化能力。</p>
-              <div class="slide-tags">
-                <span class="pill-tag">Enterprise</span>
-                <span class="pill-tag">数据看板</span>
-                <span class="pill-tag">业务流程</span>
-              </div>
-            </div>
-            <div class="swiper-slide">
-              <span class="slide-number">05</span>
-              <h3 class="slide-title">核心专业设计工具链</h3>
-              <p class="slide-desc">熟练运用 UI 设计、原型交互及视觉处理的核心软件生态，保障高标准的设计交付物。</p>
-              <div class="slide-tags">
-                <span class="pill-tag">Figma</span>
-                <span class="pill-tag">Sketch</span>
-                <span class="pill-tag">Adobe Suite</span>
-              </div>
-            </div>
-          </div>
-          <div class="swiper-button-next"></div>
-          <div class="swiper-button-prev"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Experience 区域 -->
-  <section class="section" id="experience">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-number">03</span>
-        <h2 class="section-title">工作经历</h2>
-        <div class="section-line"></div>
-      </div>
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-date">2025.01 — 至今</div>
-          <div class="timeline-content">
-            <div class="timeline-company">首创环保集团</div>
-            <div class="timeline-role">产品经理兼UI/UX设计师</div>
-            <p class="timeline-desc">负责集团核心B端业务系统的产品规划、功能定义与全链路UI/UX设计，打通"业务需求-产品逻辑-视觉交互"闭环。</p>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-date">2023.02 — 2024.12</div>
-          <div class="timeline-content">
-            <div class="timeline-company">北京宇信科技有限公司</div>
-            <div class="timeline-role">UI/UX设计师</div>
-            <p class="timeline-desc">负责北京银行、中信银行核心业务系统的版本设计重构与迭代、关键路径拆解及新功能模块设计。</p>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-date">2021.10 — 2023.01</div>
-          <div class="timeline-content">
-            <div class="timeline-company">上海灿通科技有限公司</div>
-            <div class="timeline-role">UI/UX设计师</div>
-            <p class="timeline-desc">负责中国邮政储蓄银行数据看板APP的原型设计、界面视觉及交互设计，版本均100%按计划高质量上线。</p>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-date">2020.03 — 2021.09</div>
-          <div class="timeline-content">
-            <div class="timeline-company">北京海航无人船舶科技有限公司</div>
-            <div class="timeline-role">UI/UX设计师</div>
-            <p class="timeline-desc">负责公司Web端产品、管理后台的原型设计与UI/UX设计，对接项目经理与开发人员，确保按时高质量上线。</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Projects 区域 -->
-  <section class="section section-alt" id="projects">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-number">04</span>
-        <h2 class="section-title">核心项目</h2>
-        <div class="section-line"></div>
-      </div>
-      <div class="projects-grid">
-        <article class="project-card">
-          <div class="project-image">
-            <img src="邮e助项目_compressed.jpg" alt="个人网站项目" loading="lazy">
-            <div class="project-overlay">
-              <span class="project-year">2025</span>
-            </div>
-            <div class="project-badge">独立项目</div>
-          </div>
-          <div class="project-info">
-            <div class="project-meta">
-              <span class="project-category">Vibe Coding</span>
-              <span class="project-divider">·</span>
-              <span class="project-tag">全栈开发</span>
-            </div>
-            <h3 class="project-title">个人网站自研设计与开发</h3>
-            <p class="project-desc">从0到1独立完成的个人线上作品集与博客站点，全面验证"AI+设计+开发"的个人单兵作战能力。</p>
-            <div class="project-tech">
-              <span>Claude Code</span>
-              <span>ChatGPT</span>
-              <span>Midjourney</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-image">
-            <img src="晋祠项目_compressed.jpg" alt="安全生产管理系统" loading="lazy">
-            <div class="project-overlay">
-              <span class="project-year">2025</span>
-            </div>
-            <div class="project-badge">B端系统</div>
-          </div>
-          <div class="project-info">
-            <div class="project-meta">
-              <span class="project-category">首创环保集团</span>
-              <span class="project-divider">·</span>
-              <span class="project-tag">6个月</span>
-            </div>
-            <h3 class="project-title">安全生产管理系统3.0</h3>
-            <p class="project-desc">首创环保集团核心安全生产监管平台，针对老版流程繁琐、移动端体验欠佳等痛点进行全面升级。</p>
-            <div class="project-tech">
-              <span>B端系统</span>
-              <span>移动端</span>
-              <span>设计规范</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-image">
-            <img src="掌上银行家项目_compressed.jpg" alt="掌上银行家" loading="lazy">
-            <div class="project-overlay">
-              <span class="project-year">2024</span>
-            </div>
-            <div class="project-badge">金融系统</div>
-          </div>
-          <div class="project-info">
-            <div class="project-meta">
-              <span class="project-category">北京宇信科技</span>
-              <span class="project-divider">·</span>
-              <span class="project-tag">5个月</span>
-            </div>
-            <h3 class="project-title">掌上银行家财富系统</h3>
-            <p class="project-desc">专属银行行员对接客户、进行资产配置与财富管理的专业系统，通过用户访谈提炼客户经理工作痛点。</p>
-            <div class="project-tech">
-              <span>金融系统</span>
-              <span>PC/Pad/App</span>
-              <span>设计组件库</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-image">
-            <img src="月子中心项目_compressed.jpg" alt="MTS质检系统" loading="lazy">
-            <div class="project-overlay">
-              <span class="project-year">2022</span>
-            </div>
-            <div class="project-badge">质检系统</div>
-          </div>
-          <div class="project-info">
-            <div class="project-meta">
-              <span class="project-category">上海灿通科技</span>
-              <span class="project-divider">·</span>
-              <span class="project-tag">5个月</span>
-            </div>
-            <h3 class="project-title">远程银行MTS质检系统</h3>
-            <p class="project-desc">为银行话务及在线客服打造的智能化质检监听业务系统，重新规划复杂信息架构与导航菜单。</p>
-            <div class="project-tech">
-              <span>质检系统</span>
-              <span>波形联动</span>
-              <span>多维报表</span>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Tools / Collaborators 区域 -->
-  <section class="section section-alt" id="tools">
-    <div class="container">
-      <!-- 区域标题 -->
-      <div class="section-header">
-        <span class="section-number">05</span>
-        <h2 class="section-title">工具生态</h2>
-        <div class="section-line"></div>
-      </div>
-      <p class="collaborators-subtitle">我不是一个人在工作 —— 这是我和它们之间的分工。</p>
-
-      <!-- AI PARTNERS 分类 -->
-      <div class="category-divider">
-        <span class="divider-line"></span>
-        <span class="divider-label">[ AI PARTNERS ]</span>
-        <span class="divider-line"></span>
-      </div>
-
-      <div class="collaborators-grid">
-        <!-- Claude -->
-        <div class="collab-card">
-          <div class="collab-card-top">
-            <svg class="collab-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-            </svg>
-            <span class="collab-tag">[AI]</span>
-          </div>
-          <div class="collab-card-body">
-            <h3 class="collab-name">Claude</h3>
-            <span class="collab-role">思维副驾</span>
-            <p class="collab-desc">想清楚一件事的对象。策略、文案、架构——我和它聊，它搭骨架，我给灵魂。</p>
-          </div>
-          <div class="collab-card-footer">
-            <span>Strategy</span><span class="dot">·</span><span>Writing</span><span class="dot">·</span><span>Architect</span>
-          </div>
-        </div>
-
-        <!-- Codex -->
-        <div class="collab-card">
-          <div class="collab-card-top">
-            <svg class="collab-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A6.0651 6.0651 0 0 0 19.0192 19.818a5.9847 5.9847 0 0 0 3.9977-2.9001 6.0462 6.0462 0 0 0-.735-7.0968zM8.7505 19.2439c-1.638 0-3.0456-1.0427-3.5658-2.5401l-1.6881-3.411-4.7073-1.0024a3.327 3.327 0 0 1-2.115-4.4921l1.503-3.5042.898-.5536v6.2307a5.553 5.553 0 0 0 5.553 5.553h5.9224l-1.3932 2.7842a3.3283 3.3283 0 0 1-3.407 2.9356zm10.5186-2.54l-1.6881 3.4109a3.3283 3.3283 0 0 1-4.839 1.4883l-3.323-2.1177 1.4087-2.9555h6.4172a5.553 5.553 0 0 0 5.553-5.553V6.784l2.454 1.346a3.3283 3.3283 0 0 1 .475 5.552l-6.4578 4.0215z"/>
-            </svg>
-            <span class="collab-tag">[AI]</span>
-          </div>
-          <div class="collab-card-body">
-            <h3 class="collab-name">Codex</h3>
-            <span class="collab-role">代码施工</span>
-            <p class="collab-desc">前端脏活累活全包。我描述要什么，它把代码写出来，我审核、调方向、验收。</p>
-          </div>
-          <div class="collab-card-footer">
-            <span>Frontend</span><span class="dot">·</span><span>Refactor</span><span class="dot">·</span><span>Auto</span>
-          </div>
-        </div>
-
-        <!-- Gemini -->
-        <div class="collab-card">
-          <div class="collab-card-top">
-            <svg class="collab-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12.052 0c.345 5.59 4.792 10.05 10.373 10.428v.913c-5.581.378-10.028 4.838-10.373 10.428h-.913c-.345-5.59-4.792-10.05-10.373-10.428v-.913c5.581-.378 10.028-4.838 10.373-10.428h.913Z"/>
-            </svg>
-            <span class="collab-tag">[AI]</span>
-          </div>
-          <div class="collab-card-body">
-            <h3 class="collab-name">Gemini</h3>
-            <span class="collab-role">文案·杂务</span>
-            <p class="collab-desc">日常文本的批量处理器。邮件、翻译、纪要、摘要——琐碎交给我，我留给更高阶判断。</p>
-          </div>
-          <div class="collab-card-footer">
-            <span>Copy</span><span class="dot">·</span><span>Translate</span><span class="dot">·</span><span>Research</span>
-          </div>
-        </div>
-
-        <!-- Figma -->
-        <div class="collab-card">
-          <div class="collab-card-top">
-            <svg class="collab-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2H8.5C7.57 2 6.68 2.37 6.02 3.02C5.37 3.68 5 4.57 5 5.5C5 6.43 5.37 7.32 6.02 7.98C6.68 8.63 7.57 9 8.5 9H12V2Z"/>
-              <path d="M12 9H8.5C7.57 9 6.68 9.37 6.02 10.02C5.37 10.68 5 11.57 5 12.5C5 13.43 5.37 14.32 6.02 14.98C6.68 15.63 7.57 16 8.5 16H12V9Z"/>
-              <path d="M12 16H8.5C7.57 16 6.68 16.37 6.02 17.02C5.37 17.68 5 18.57 5 19.5C5 20.43 5.37 21.32 6.02 21.98C6.68 22.63 7.57 23 8.5 23C9.43 23 10.32 22.63 10.98 21.98C11.63 21.32 12 20.43 12 19.5V16Z"/>
-              <path d="M12 2H15.5C16.43 2 17.32 2.37 17.98 3.02C18.63 3.68 19 4.57 19 5.5C19 6.43 18.63 7.32 17.98 7.98C17.32 8.63 16.43 9 15.5 9H12V2Z"/>
-              <circle cx="15.5" cy="12.5" r="3.5"/>
-            </svg>
-            <span class="collab-tag craft">[CRAFT]</span>
-          </div>
-          <div class="collab-card-body">
-            <h3 class="collab-name">Figma</h3>
-            <span class="collab-role">UI设计</span>
-            <p class="collab-desc">界面逻辑与视觉表达的数字画布。从组件库搭建到高保真原型，这里是我让所有 AI 灵感最终落地的基本盘。</p>
-          </div>
-          <div class="collab-card-footer">
-            <span>UI/UX</span><span class="dot">·</span><span>Prototype</span><span class="dot">·</span><span>Design System</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- CRAFT + INFRASTRUCTURE 分类 -->
-      <div class="category-divider">
-        <span class="divider-line"></span>
-        <span class="divider-label">[ CRAFT + INFRASTRUCTURE ]</span>
-        <span class="divider-line"></span>
-      </div>
-
-      <div class="collaborators-grid">
-        <!-- Photoshop -->
-        <div class="collab-card">
-          <div class="collab-card-top">
-            <svg class="collab-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M9 7.5c0-.83.67-1.5 1.5-1.5H13c2.21 0 4 1.79 4 4s-1.79 4-4 4h-2.5v3H9V7.5zm2.5 5.5H13c1.1 0 2-.9 2-2s-.9-2-2-2h-1.5v4z"/>
-              <path d="M17 17.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5S19.33 19 18.5 19 17 18.33 17 17.5z"/>
-            </svg>
-            <span class="collab-tag craft">[CRAFT]</span>
-          </div>
-          <div class="collab-card-body">
-            <h3 class="collab-name">Photoshop</h3>
-            <span class="collab-role">图像精修</span>
-            <p class="collab-desc">AI 生成完的素材总需要手动打磨——抠图、调色、细节修复，我和像素最近的距离。</p>
-          </div>
-          <div class="collab-card-footer">
-            <span>Retouch</span><span class="dot">·</span><span>Composite</span><span class="dot">·</span><span>Color</span>
-          </div>
-        </div>
-
-        <!-- After Effects -->
-        <div class="collab-card">
-          <div class="collab-card-top">
-            <svg class="collab-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M6 9v6h2.5c1.38 0 2.5-1.12 2.5-2.5S9.88 10 8.5 10H7V9h2c1.66 0 3 1.34 3 3s-1.34 3-3 3H6V9z"/>
-              <path d="M13 9h2l2 6 2-6h2v6h-1.5v-4l-1.5 4h-2l-1.5-4v4H13V9z"/>
-            </svg>
-            <span class="collab-tag craft">[CRAFT]</span>
-          </div>
-          <div class="collab-card-body">
-            <h3 class="collab-name">After Effects</h3>
-            <span class="collab-role">动态叙事</span>
-            <p class="collab-desc">静态无法表达的节奏交给它。首屏视频、过场、Motion，每一帧都在这里调过。</p>
-          </div>
-          <div class="collab-card-footer">
-            <span>Motion</span><span class="dot">·</span><span>Comp</span><span class="dot">·</span><span>Export</span>
-          </div>
-        </div>
-
-        <!-- VS Code -->
-        <div class="collab-card">
-          <div class="collab-card-top">
-            <svg class="collab-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M23.15 2.587L18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 .326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 1.492 0 0 0 1.704.29l4.942-2.377A1.5 1.5 0 0 0 24 20.06V3.939a1.5 1.5 0 0 0-.85-1.352zm-5.146 14.861L10.826 12l7.178-5.448v10.896z"/>
-            </svg>
-            <span class="collab-tag infra">[INFRA]</span>
-          </div>
-          <div class="collab-card-body">
-            <h3 class="collab-name">VS Code</h3>
-            <span class="collab-role">工作台</span>
-            <p class="collab-desc">每天写 prompt、文案、代码的地方。不只是编辑器，是我的第二大脑入口。</p>
-          </div>
-          <div class="collab-card-footer">
-            <span>IDE</span><span class="dot">·</span><span>Markdown</span><span class="dot">·</span><span>Extension</span>
-          </div>
-        </div>
-
-        <!-- GitHub -->
-        <div class="collab-card">
-          <div class="collab-card-top">
-            <svg class="collab-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
-            </svg>
-            <span class="collab-tag infra">[INFRA]</span>
-          </div>
-          <div class="collab-card-body">
-            <h3 class="collab-name">GitHub</h3>
-            <span class="collab-role">生态与扩展</span>
-            <p class="collab-desc">我的技术武器库。插件、MCP、Skills 在这里发现和调试，让我跟得上 AI 节奏。</p>
-          </div>
-          <div class="collab-card-footer">
-            <span>Plugins</span><span class="dot">·</span><span>MCP</span><span class="dot">·</span><span>Skills</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact 区域 -->
-  <section class="section section-alt" id="contact">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-number">06</span>
-        <h2 class="section-title">联系方式</h2>
-        <div class="section-line"></div>
-      </div>
-      <div class="contact-grid">
-        <div class="contact-info">
-          <h3 class="contact-heading">让我们一起创造价值</h3>
-          <p class="contact-text">如果您有项目合作、工作机会或想交流AI与设计的话题，欢迎随时联系我。</p>
-          <div class="contact-details">
-            <div class="contact-item">
-              <span class="contact-label">EMAIL</span>
-              <a href="mailto:zitong666@foxmail.com" class="contact-value">zitong666@foxmail.com</a>
-            </div>
-            <div class="contact-item">
-              <span class="contact-label">PHONE</span>
-              <a href="tel:15612731582" class="contact-value">156 1273 1582</a>
-            </div>
-            <div class="contact-item">
-              <span class="contact-label">WECHAT</span>
-              <span class="contact-value">sunzitong21</span>
-            </div>
-          </div>
-        </div>
-        <div class="contact-visual">
-          <div class="contact-qr">
-            <img src="wechat-qr.jpg" alt="微信二维码" class="qr-image">
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-content">
-        <div class="footer-brand">
-          <span class="footer-logo">孙子童</span>
-          <p class="footer-tagline">THANK YOU FOR VISITING</p>
-        </div>
-        <div class="footer-copyright">
-          <p>&copy; 2025 SUN ZITONG. All rights reserved.</p>
-        </div>
-      </div>
-    </div>
-    <!-- 底部 Marquee -->
-    <div class="marquee-container footer-marquee">
-      <div class="marquee-track">
-        <span class="marquee-item">ALIGNING VISION</span>
-        <span class="marquee-dot">·</span>
-        <span class="marquee-item">DECODING AESTHETICS</span>
-        <span class="marquee-dot">·</span>
-        <span class="marquee-item">UI/UX DESIGN</span>
-        <span class="marquee-dot">·</span>
-        <span class="marquee-item">AI PRACTITIONER</span>
-        <span class="marquee-dot">·</span>
-        <span class="marquee-item">ALIGNING VISION</span>
-        <span class="marquee-dot">·</span>
-        <span class="marquee-item">DECODING AESTHETICS</span>
-        <span class="marquee-dot">·</span>
-        <span class="marquee-item">UI/UX DESIGN</span>
-        <span class="marquee-dot">·</span>
-        <span class="marquee-item">AI PRACTITIONER</span>
-        <span class="marquee-dot">·</span>
-      </div>
-    </div>
-  </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+        <details class="case-detail" open="">
+          <summary>项目拆解 <i data-lucide="plus" aria-hidden="true"></i></summary>
+          <div class="case-facts">
+<div>
+<h4>业务问题</h4>
+<p>旧首页信息密集，任务入口分散。用户看完指标后，仍需寻找客户与后续操作。</p>
+</div>
+<div>
+<h4>我的职责</h4>
+<p>用户研究、三端信息架构、交互与视觉设计、组件规范，以及设计评审和前端测试。</p>
+</div>
+<div>
+<h4>关键取舍</h4>
+<p>共享业务对象，不照搬布局。把待办与行动放在前面，让客户信息与沟通操作保持关联。</p>
+</div>
+</div>
+          <div class="case-gallery">
+<figure><a href="assets/work/new-mobile-chat-customer.png" target="_blank" rel="noopener"><img src="assets/work/new-mobile-chat-customer.png" alt="客户聊天与业务信息联动的移动端界面" loading="lazy"></a><figcaption>沟通场景：客户信息与业务操作就近组织</figcaption></figure><figure><a href="assets/work/customer-before-after.png" target="_blank" rel="noopener"><img src="assets/work/customer-before-after.png" alt="客户视图改版前后对照" loading="lazy"></a><figcaption>客户视图：从信息堆叠到任务分层</figcaption></figure>
+</div>
+          <p class="case-note">探索方向：AI 经营助手仍为概念方案。现有关键词与模板辅助，不等同于已上线的生成式 AI；建议需有依据，并保留人工确认。</p>
+          <a class="text-link" href="downloads/palm-banker-case-study.pptx" download>下载案例结构稿 · 22 页 PPTX <i data-lucide="download"></i></a>
+        </details>
+      </article></div></dialog>
+<dialog class="case-dialog" id="case-safety" lang="zh-CN" aria-labelledby="case-title-safety"><button class="dialog-close icon-button" type="button" aria-label="关闭案例 / Close" title="关闭 / Close"><i data-lucide="x"></i></button><div class="dialog-content"><article class="case-study safety-case" id="safety">
+        <div class="project-top">
+<span>02 / ENTERPRISE · SAFETY</span><span>2025.02 - 至今</span>
+</div>
+        <div class="case-heading">
+<h3 id="case-title-safety">首创安全生产 3.0<br>复杂组织，清晰协同</h3>
+<p>面向集团、事业部与子公司的安全管理平台。兼任产品经理与 UI/UX 设计师，连接业务规则、权限配置和一线操作。</p>
+</div>
+        <div class="safety-scope">
+<div>
+<span>01 / ORGANIZATION</span><h4>组织与权限</h4>
+<p>组织 · 用户 · 角色化首页</p>
+</div>
+<div>
+<span>02 / OPERATIONS</span><h4>风险与隐患</h4>
+<p>分级管控 · 排查治理 · 作业许可</p>
+</div>
+<div>
+<span>03 / COLLABORATION</span><h4>培训与应急</h4>
+<p>在线协同 · 过程留痕 · 监测</p>
+</div>
+</div>
+        <details class="case-detail" open=""><summary>项目拆解 <i data-lucide="plus" aria-hidden="true"></i></summary><div class="case-facts">
+<div>
+<h4>业务问题</h4>
+<p>组织层级多，角色诉求不同。专业安全规则需要转为可理解、可执行的线上流程。</p>
+</div>
+<div>
+<h4>我的职责</h4>
+<p>需求梳理、产品规划、信息架构、交互原型、UI 设计及研发协同验收。</p>
+</div>
+<div>
+<h4>设计重点</h4>
+<p>围绕角色组织首页入口，梳理用户与权限配置，统一高频表单、表格和审批交互。</p>
+</div>
+</div>
+<p class="case-note">当前展示项目职责与业务范围，暂不展示内部系统截图。</p></details>
+      </article></div></dialog>
+<dialog class="case-dialog" id="case-mts" lang="zh-CN" aria-labelledby="case-title-mts"><button class="dialog-close icon-button" type="button" aria-label="关闭案例 / Close" title="关闭 / Close"><i data-lucide="x"></i></button><div class="dialog-content"><article class="case-study" id="mts">
+        <div class="project-top">
+<span>03 / FINTECH · QUALITY CONTROL</span><span>UI/UX 设计师</span>
+</div>
+        <div class="case-heading">
+<h3 id="case-title-mts">MTS 远程银行质检<br>让质检回到工作流</h3>
+<p>围绕质检检索、评分与反馈协作，梳理信息架构和高频操作，减少线上线下切换带来的理解成本。</p>
+</div>
+        <a class="single-preview" href="assets/work/mts-screen.png" target="_blank" rel="noopener" aria-label="打开 MTS 质检界面"><img src="assets/work/mts-screen.png" alt="MTS 远程银行质检产品界面" loading="lazy" width="3840" height="2998"></a>
+        <details class="case-detail" open=""><summary>项目拆解 <i data-lucide="plus" aria-hidden="true"></i></summary><div class="case-facts">
+<div>
+<h4>业务问题</h4>
+<p>质检人员、主管与数据专员协同复杂，台账和系统之间存在流程断点。</p>
+</div>
+<div>
+<h4>我的职责</h4>
+<p>核心工作流、信息架构、关键交互、设计规范与测试跟进，协同产品、研发和质检专家。</p>
+</div>
+<div>
+<h4>关键设计</h4>
+<p>梳理评分类型与层级，让分值累计更直观；通过模板减少重复录入，保留自定义评分能力。</p>
+</div>
+</div></details>
+      </article></div></dialog>
+<dialog class="case-dialog" id="case-youe" lang="zh-CN" aria-labelledby="case-title-youe"><button class="dialog-close icon-button" type="button" aria-label="关闭案例 / Close" title="关闭 / Close"><i data-lucide="x"></i></button><div class="dialog-content"><article class="case-study youe-case" id="youe">
+        <div class="project-top">
+<span>04 / MOBILE DATA · ACCESSIBILITY</span><span>2021.10 - 2023.01</span>
+</div>
+        <div class="case-heading">
+<h3 id="case-title-youe">邮 e 助<br>让移动数据更易读</h3>
+<p>服务银行经营管理场景，重新组织指标层级、图表与操作入口，兼顾中高龄用户的信息识别和操作可达性。</p>
+</div>
+        <div class="case-preview mobile-comparison">
+<figure><a href="assets/work/youe-before.png" target="_blank" rel="noopener"><img src="assets/work/youe-before.png" alt="邮e助改版前的移动数据界面" loading="lazy" width="1125" height="2436"></a><figcaption>改版前</figcaption></figure><figure><a href="assets/work/youe-after.png" target="_blank" rel="noopener"><img src="assets/work/youe-after.png" alt="邮e助改版后的移动数据界面" loading="lazy" width="1125" height="2436"></a><figcaption>改版后</figcaption></figure>
+</div>
+        <details class="case-detail" open=""><summary>项目拆解 <i data-lucide="plus" aria-hidden="true"></i></summary><div class="case-facts">
+<div>
+<h4>业务问题</h4>
+<p>手机屏幕有限，经营指标密集，需要平衡总览效率与详细数据阅读。</p>
+</div>
+<div>
+<h4>我的职责</h4>
+<p>参与产品构思与信息架构，负责原型、界面与交互、UI 规范及上线前测试。</p>
+</div>
+<div>
+<h4>关键设计</h4>
+<p>调整主次层级、版面与图标体系，围绕字号、辨识度和操作可达性优化移动体验。</p>
+</div>
+</div></details>
+      </article></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/vendor/lucide.min.js"></script>
   <script src="js/main.js"></script>
-  <script>
-    // 初始化 Skills Swiper
-    const skillsSwiper = new Swiper('.skills-swiper', {
-      effect: 'coverflow',
-      grabCursor: true,
-      centeredSlides: true,
-      slidesPerView: 'auto',
-      loop: true,
-      speed: 700,
-      coverflowEffect: {
-        rotate: 25,
-        stretch: -40,
-        depth: 350,
-        modifier: 1.2,
-        slideShadows: false,
-      },
-      navigation: {
-        nextEl: '.swiper-button-next',
-        prevEl: '.swiper-button-prev',
-      },
-      breakpoints: {
-        768: {
-          slidesPerView: 3,
-        },
-        480: {
-          slidesPerView: 1,
-        }
-      }
-    });
-  </script>
+  <script type="module" src="js/scene.js"></script>
 </body>
 </html>

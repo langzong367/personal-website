@@ -1,450 +1,312 @@
-// ========== 加载动画 ==========
-window.addEventListener('load', () => {
-  const loader = document.getElementById('loader');
+document.documentElement.classList.add('js');
+window.lucide?.createIcons();
 
-  // 模拟加载完成
-  setTimeout(() => {
-    loader.classList.add('hidden');
-    document.body.classList.add('loaded');
-    initParticles();
-  }, 1800);
-});
+const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const mobile = window.matchMedia('(max-width: 760px)');
+const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
+const header = document.querySelector('.site-header');
+const hero = document.querySelector('.hero');
+const heroStage = document.querySelector('.hero-stage');
+const heroMedia = document.querySelector('.hero-media');
+const portrait = document.querySelector('.hero-portrait img');
+const veil = document.querySelector('.hero-veil');
+const corners = [...document.querySelectorAll('.hero-corner')];
+const signature = document.querySelector('.hero-signature');
+const signatureText = signature.querySelector('span');
+const scrollProgress = document.querySelector('.scroll-progress');
+const projectCards = [...document.querySelectorAll('.project-card')];
+let framePending = false;
+let language = 'zh';
 
-// ========== 粒子背景 ==========
-function initParticles() {
-  const particlesContainer = document.createElement('div');
-  particlesContainer.className = 'particles';
-  document.body.appendChild(particlesContainer);
-
-  const particleCount = 15;
-
-  for (let i = 0; i < particleCount; i++) {
-    const particle = document.createElement('div');
-    particle.className = 'particle';
-
-    // 随机位置
-    particle.style.left = Math.random() * 100 + '%';
-    particle.style.top = Math.random() * 100 + '%';
-
-    // 随机大小
-    const size = Math.random() * 2 + 1;
-    particle.style.width = size + 'px';
-    particle.style.height = size + 'px';
-
-    // 随机动画延迟
-    particle.style.animationDelay = Math.random() * 6 + 's';
-    particle.style.animationDuration = (Math.random() * 4 + 6) + 's';
-
-    // 随机透明度
-    particle.style.opacity = Math.random() * 0.2 + 0.1;
-
-    particlesContainer.appendChild(particle);
-  }
-}
-
-// ========== 导航栏滚动效果 ==========
-const navbar = document.getElementById('navbar');
-let lastScroll = 0;
-
-window.addEventListener('scroll', () => {
-  const currentScroll = window.scrollY;
-
-  // 添加/移除 scrolled 类
-  navbar.classList.toggle('scrolled', currentScroll > 50);
-
-  // 导航栏隐藏/显示
-  if (currentScroll > lastScroll && currentScroll > 100) {
-    navbar.style.transform = 'translateY(-100%)';
-  } else {
-    navbar.style.transform = 'translateY(0)';
-  }
-  navbar.style.transition = 'transform 0.3s var(--ease-out)';
-
-  lastScroll = currentScroll;
-});
-
-// ========== 移动端菜单切换 ==========
-const navToggle = document.getElementById('navToggle');
-const navMenu = document.getElementById('navMenu');
-
-navToggle.addEventListener('click', () => {
-  navToggle.classList.toggle('open');
-  navMenu.classList.toggle('open');
-  document.body.style.overflow = navMenu.classList.contains('open') ? 'hidden' : '';
-});
-
-// 点击菜单链接后关闭菜单
-document.querySelectorAll('.nav-link').forEach(link => {
-  link.addEventListener('click', () => {
-    navToggle.classList.remove('open');
-    navMenu.classList.remove('open');
-    document.body.style.overflow = '';
-  });
-});
-
-// ========== 导航高亮当前板块 ==========
-const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.nav-link');
-
-function highlightNav() {
-  const scrollY = window.scrollY + 200;
-
-  sections.forEach(section => {
-    const top = section.offsetTop;
-    const height = section.offsetHeight;
-    const id = section.getAttribute('id');
-
-    if (scrollY >= top && scrollY < top + height) {
-      navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === '#' + id) {
-          link.classList.add('active');
+const about = document.querySelector('.about');
+const dots = document.createElement('canvas');
+dots.className = 'about-dots';
+dots.setAttribute('aria-hidden', 'true');
+const dotContext = dots.getContext('2d');
+if (dotContext) {
+  about.prepend(dots);
+  about.classList.add('has-moving-dots');
+  let dotFrame = 0, visible = false, previous = 0, width = 0, height = 0, drift = 0;
+  function drawDots(time = 0) {
+    dotFrame = 0;
+    if (time - previous >= 32 || !time) {
+      previous = time;
+      const t = motion.matches ? 0 : time / 1000;
+      const spacing = mobile.matches ? 28 : 40;
+      drift += ((motion.matches ? 0 : window.scrollY * .06) - drift) * .08;
+      dotContext.clearRect(0, 0, width, height);
+      for (let row = -spacing; row < height + spacing; row += spacing) {
+        const y = row + spacing / 2 - drift % spacing;
+        const edge = clamp(Math.min(y / (height * .18), (height - y) / (height * .3)));
+        const fade = edge * edge * (3 - 2 * edge);
+        for (let x = spacing / 2; x < width; x += spacing) {
+          const phase = x * .027 + (y + drift) * .019;
+          const dx = Math.sin(t * .55 + phase) * 2.4;
+          const dy = Math.cos(t * .43 + x * .016 - y * .025) * 2.4;
+          dotContext.fillStyle = `rgba(185,179,173,${(.43 + Math.sin(t * .4 + phase) * .09) * fade})`;
+          dotContext.beginPath();
+          dotContext.arc(x + dx, y + dy, 1.7, 0, Math.PI * 2);
+          dotContext.fill();
         }
-      });
+      }
     }
-  });
+    if (visible && !document.hidden && !motion.matches) dotFrame = requestAnimationFrame(drawDots);
+  }
+  function updateDots() {
+    cancelAnimationFrame(dotFrame);
+    previous = 0;
+    drawDots();
+  }
+  new ResizeObserver(() => {
+    width = about.clientWidth; height = about.clientHeight;
+    const ratio = Math.min(devicePixelRatio, 2);
+    dots.width = Math.round(width * ratio); dots.height = Math.round(height * ratio);
+    dotContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+    updateDots();
+  }).observe(about);
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; updateDots(); }).observe(about);
+  document.addEventListener('visibilitychange', updateDots);
+  motion.addEventListener('change', updateDots);
 }
 
-window.addEventListener('scroll', highlightNav);
+const translations = [...document.querySelectorAll('[data-en]')].map(element => ({
+  element, zh: element.textContent, en: element.dataset.en,
+}));
 
-// ========== 滚动显示动画 ==========
-const revealElements = document.querySelectorAll('.role-card, .timeline-item, .project-card, .tool-category, .contact-item');
+function setLanguage(next) {
+  language = next === 'en' ? 'en' : 'zh';
+  document.documentElement.lang = language === 'en' ? 'en' : 'zh-CN';
+  translations.forEach(({ element, zh, en }) => { element.textContent = language === 'en' ? en : zh; });
+  document.querySelectorAll('[data-lang]').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.lang === language));
+  });
+  try { localStorage.setItem('portfolio-language', language); } catch { /* Storage may be disabled in private browsing. */ }
+  scheduleFrame();
+}
+document.querySelectorAll('[data-lang]').forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.lang)));
 
-const revealObserver = new IntersectionObserver((entries) => {
+const menuToggle = document.querySelector('.menu-toggle');
+const menu = document.querySelector('.mobile-menu');
+function closeMenu(returnFocus = false) {
+  menu.classList.remove('is-open');
+  menuToggle.setAttribute('aria-expanded', 'false');
+  menuToggle.setAttribute('aria-label', language === 'en' ? 'Open navigation' : '打开导航');
+  if (returnFocus) menuToggle.focus({ preventScroll: true });
+}
+menuToggle.addEventListener('click', () => {
+  const open = menu.classList.toggle('is-open');
+  menuToggle.setAttribute('aria-expanded', String(open));
+  menuToggle.setAttribute('aria-label', open ? '关闭导航 / Close navigation' : '打开导航 / Open navigation');
+});
+menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => closeMenu()));
+document.addEventListener('pointerdown', event => { if (!header.contains(event.target)) closeMenu(); });
+
+document.querySelectorAll('[data-reveal-title]').forEach(title => {
+  let index = 0;
+  [...title.childNodes].forEach(node => {
+    if (node.nodeType !== Node.TEXT_NODE) return;
+    const fragment = document.createDocumentFragment();
+    node.textContent.split(/(\s+)/).filter(Boolean).forEach(word => {
+      if (/^\s+$/.test(word)) { fragment.append(document.createTextNode(word)); return; }
+      const wrapper = document.createElement('span');
+      const inner = document.createElement('span');
+      wrapper.className = 'title-word';
+      wrapper.style.setProperty('--word-index', index++);
+      inner.textContent = word;
+      wrapper.append(inner);
+      fragment.append(wrapper);
+    });
+    node.replaceWith(fragment);
+  });
+});
+const revealObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      revealObserver.unobserve(entry.target);
-    }
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add('is-revealed');
+    revealObserver.unobserve(entry.target);
   });
-}, {
-  threshold: 0.15,
-  rootMargin: '0px 0px -50px 0px'
-});
+}, { threshold: .12, rootMargin: '0px 0px -4% 0px' });
+document.querySelectorAll('[data-reveal],[data-reveal-title]').forEach(element => revealObserver.observe(element));
 
-revealElements.forEach(el => {
-  el.classList.add('reveal');
-  revealObserver.observe(el);
-});
-
-// 为元素添加交错动画延迟
-const staggerElements = document.querySelectorAll('.role-card, .timeline-item, .project-card, .tool-category');
-staggerElements.forEach((el, index) => {
-  const parent = el.parentElement;
-  const siblings = Array.from(parent.children);
-  const siblingIndex = siblings.indexOf(el);
-  el.style.transitionDelay = `${siblingIndex * 0.1}s`;
-});
-
-// ========== 平滑滚动 ==========
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function (e) {
-    e.preventDefault();
-    const target = document.querySelector(this.getAttribute('href'));
-    if (target) {
-      const offsetTop = target.offsetTop - 80;
-      window.scrollTo({
-        top: offsetTop,
-        behavior: 'smooth'
-      });
-    }
-  });
-});
-
-// ========== 视差效果（仅桌面端） ==========
-if (window.innerWidth > 768) {
-  window.addEventListener('scroll', () => {
-    const scrolled = window.scrollY;
-
-    // Hero 背景视差
-    const heroBg = document.querySelector('.hero-bg');
-    if (heroBg) {
-      heroBg.style.transform = `translateY(${scrolled * 0.3}px)`;
-    }
-
-    // 粒子视差
-    const particles = document.querySelector('.particles');
-    if (particles) {
-      particles.style.transform = `translateY(${scrolled * 0.1}px)`;
-    }
+const letterButtons = [...document.querySelectorAll('.letter-cell')];
+const letterGrid = document.querySelector('.letter-grid');
+let pinnedLetter = null;
+function showLetter(index) {
+  letterButtons.forEach((button, i) => {
+    const active = i === index;
+    button.classList.toggle('is-active', active);
+    button.classList.toggle('is-muted', !mobile.matches && index !== null && i !== index && i % 3 === index % 3);
+    button.setAttribute('aria-expanded', String(active));
+    button.querySelector('.letter-detail').setAttribute('aria-hidden', String(!active));
   });
 }
+letterButtons.forEach((button, index) => {
+  button.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse' && !mobile.matches) showLetter(index);
+  });
+  button.addEventListener('pointerleave', () => {
+    if (!mobile.matches && !button.matches(':focus-visible')) showLetter(pinnedLetter);
+  });
+  button.addEventListener('focus', () => showLetter(index));
+  button.addEventListener('click', () => {
+    pinnedLetter = !mobile.matches && pinnedLetter === index ? null : index;
+    showLetter(pinnedLetter);
+  });
+  button.addEventListener('keydown', event => {
+    const offsets = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 1, ArrowUp: -1 };
+    if (!(event.key in offsets)) return;
+    event.preventDefault();
+    const next = (index + offsets[event.key] + letterButtons.length) % letterButtons.length;
+    pinnedLetter = next;
+    letterButtons[next].focus({ preventScroll: true });
+    showLetter(next);
+  });
+});
+document.addEventListener('pointerdown', event => {
+  if (!mobile.matches && !letterGrid.contains(event.target)) { pinnedLetter = null; showLetter(null); }
+});
+function resetLetterLayout() { pinnedLetter = mobile.matches ? 0 : null; showLetter(pinnedLetter); }
+mobile.addEventListener('change', resetLetterLayout);
+resetLetterLayout();
 
-// ========== 图片懒加载 ==========
-document.addEventListener('DOMContentLoaded', () => {
-  const images = document.querySelectorAll('img[loading="lazy"]');
+const mosaics = [...document.querySelectorAll('.mosaic-image')].map(element => {
+  const cover = document.createElement('div');
+  cover.className = 'mosaic-cover';
+  cover.setAttribute('aria-hidden', 'true');
+  const tiles = Array.from({ length: 96 }, (_, index) => {
+    const tile = document.createElement('span');
+    cover.append(tile);
+    return { element: tile, threshold: ((index * 37) % 97) / 97 };
+  });
+  element.append(cover);
+  return { element, tiles };
+});
 
-  if ('IntersectionObserver' in window) {
-    const imageObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const img = entry.target;
-          img.src = img.src;
-          imageObserver.unobserve(img);
-        }
-      });
-    });
+function renderScroll() {
+  framePending = false;
+  const height = window.innerHeight;
+  const heroRect = hero.getBoundingClientRect();
+  const travel = Math.max(1, heroRect.height - heroStage.offsetHeight);
+  const p = motion.matches ? 0 : clamp(-heroRect.top / travel);
+  const q = clamp(p / .88);
+  const nextCardTops = projectCards.map((_, i) => projectCards[i + 1]?.getBoundingClientRect().top ?? Infinity);
+  const mosaicProgress = mosaics.map(({ element }) => motion.matches ? 1 : clamp((height * .92 - element.getBoundingClientRect().top) / (height * .65)));
+  const total = document.documentElement.scrollHeight - height;
+  header.classList.toggle('is-scrolled', window.scrollY > 80);
+  document.querySelector('#ambient-field').style.transform = motion.matches ? 'none' : `translateY(${Math.sin(window.scrollY / 1800) * 28}px)`;
+  scrollProgress.style.transform = `scaleX(${total > 0 ? clamp(window.scrollY / total) : 0})`;
+  heroMedia.style.clipPath = `inset(${26 * q}% ${32 * q}% ${26 * q}% ${32 * q}% round ${6 * q}px)`;
+  portrait.style.transform = `scale(${1 - .38 * q})`;
+  veil.style.opacity = String(.28 * q);
+  corners.forEach(corner => {
+    corner.style.opacity = String(1 - clamp(p / .2));
+    corner.style.transform = `translateY(${18 * clamp(p / .2)}px)`;
+  });
+  document.querySelector('.hero-work-link').tabIndex = p > .2 ? -1 : 0;
+  signature.style.opacity = String(clamp((p - .32) / .18));
+  signatureText.style.clipPath = `inset(0 ${100 * (1 - clamp((p - .38) / .54))}% 0 0)`;
+  projectCards.forEach((card, index) => {
+    const amount = motion.matches || mobile.matches ? 0 : clamp((height * .74 - nextCardTops[index]) / (height * .5));
+    card.style.setProperty('--stack-scale', 1 - amount * .035);
+  });
+  mosaics.forEach(({ tiles }, index) => tiles.forEach(tile => tile.element.classList.toggle('is-cleared', mosaicProgress[index] >= tile.threshold)));
+}
+function scheduleFrame() {
+  if (framePending) return;
+  framePending = true;
+  requestAnimationFrame(renderScroll);
+}
+window.addEventListener('scroll', scheduleFrame, { passive: true });
+window.addEventListener('resize', scheduleFrame, { passive: true });
+motion.addEventListener('change', scheduleFrame);
+window.addEventListener('load', scheduleFrame);
+document.fonts?.ready.then(scheduleFrame);
+try { if (localStorage.getItem('portfolio-language') === 'en') setLanguage('en'); } catch { /* Default language remains available without storage. */ }
+scheduleFrame();
 
-    images.forEach(img => imageObserver.observe(img));
+const stage = document.querySelector('.capability-stage');
+const capabilityList = document.querySelector('.capability-list');
+const capabilityCards = [...document.querySelectorAll('.capability-card')];
+let nativeIndex = 0;
+function selectNativeCapability(index) {
+  nativeIndex = (index + capabilityCards.length) % capabilityCards.length;
+  capabilityCards[nativeIndex].scrollIntoView({ inline: 'center', block: 'nearest', behavior: motion.matches ? 'auto' : 'smooth' });
+}
+stage.querySelector('.previous').addEventListener('click', () => { if (stage.dataset.renderer !== 'three') selectNativeCapability(nativeIndex - 1); });
+stage.querySelector('.next').addEventListener('click', () => { if (stage.dataset.renderer !== 'three') selectNativeCapability(nativeIndex + 1); });
+capabilityCards.forEach((card, index) => card.addEventListener('click', () => { if (stage.dataset.renderer !== 'three') selectNativeCapability(index); }));
+stage.addEventListener('keydown', event => {
+  if (stage.dataset.renderer === 'three' || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  selectNativeCapability(nativeIndex + (event.key === 'ArrowRight' ? 1 : -1));
+});
+capabilityList.addEventListener('scroll', () => {
+  if (stage.dataset.renderer === 'three') return;
+  const rect = capabilityList.getBoundingClientRect();
+  const middle = rect.left + rect.width / 2;
+  let nearest = Infinity;
+  capabilityCards.forEach((card, index) => {
+    const bounds = card.getBoundingClientRect();
+    const distance = Math.abs(bounds.left + bounds.width / 2 - middle);
+    if (distance < nearest) { nearest = distance; nativeIndex = index; }
+  });
+  capabilityCards.forEach((card, index) => card.setAttribute('aria-pressed', String(index === nativeIndex)));
+  document.querySelector('#capability-index').textContent = String(nativeIndex + 1).padStart(2, '0');
+}, { passive: true });
+
+const dialogOpeners = new WeakMap();
+function openCase(id, opener) {
+  const dialog = document.getElementById(id);
+  if (!(dialog instanceof HTMLDialogElement) || dialog.open) return;
+  document.querySelectorAll('dialog[open]').forEach(openDialog => openDialog.close());
+  dialogOpeners.set(dialog, opener);
+  dialog.showModal();
+  dialog.scrollTop = 0;
+  document.body.classList.add('dialog-open');
+}
+document.querySelectorAll('[data-open-case]').forEach(button => button.addEventListener('click', () => openCase(button.dataset.openCase, button)));
+document.querySelectorAll('.case-dialog').forEach(dialog => {
+  dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
+    document.body.classList.toggle('dialog-open', Boolean(document.querySelector('dialog[open]')));
+    dialogOpeners.get(dialog)?.focus({ preventScroll: true });
+    scheduleFrame();
+  });
+});
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  if (menu.classList.contains('is-open')) closeMenu(true);
+  if (!mobile.matches) { pinnedLetter = null; showLetter(null); }
+});
+
+let toastTimer;
+function toast(message) {
+  const element = document.querySelector('#toast');
+  element.textContent = message;
+  element.classList.add('is-visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => element.classList.remove('is-visible'), 2600);
+}
+document.querySelectorAll('[data-copy]').forEach(button => button.addEventListener('click', async () => {
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+    await navigator.clipboard.writeText(button.dataset.copy);
+    toast(language === 'en' ? 'Copied to clipboard' : '已复制');
+  } catch {
+    const selection = window.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents(button.querySelector('strong'));
+    selection.removeAllRanges();
+    selection.addRange(range);
+    toast(language === 'en' ? 'Text selected. Copy it with your keyboard.' : '已选中文本，可手动复制');
   }
-});
+}));
 
-// ========== 数字递增动画 ==========
-function animateNumbers() {
-  const numbers = document.querySelectorAll('.stat-number');
-
-  numbers.forEach(number => {
-    const text = number.textContent;
-    const hasPlus = text.includes('+');
-    const target = parseInt(text);
-
-    if (isNaN(target)) return;
-
-    const duration = 2000;
-    const start = 0;
-    const startTime = performance.now();
-
-    function updateNumber(currentTime) {
-      const elapsed = currentTime - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-
-      // 缓动函数
-      const easeOutQuart = 1 - Math.pow(1 - progress, 4);
-      const current = Math.floor(start + (target - start) * easeOutQuart);
-
-      number.textContent = hasPlus ? current + '+' : current;
-
-      if (progress < 1) {
-        requestAnimationFrame(updateNumber);
-      } else {
-        number.textContent = text;
-      }
-    }
-
-    requestAnimationFrame(updateNumber);
-  });
-}
-
-// 当统计区域可见时触发动画
-const statsSection = document.querySelector('.about-stats');
-if (statsSection) {
-  const statsObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        setTimeout(animateNumbers, 300);
-        statsObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.5 });
-
-  statsObserver.observe(statsSection);
-}
-
-// ========== 鼠标跟随效果（仅桌面端） ==========
-if (window.innerWidth > 768) {
-  const cursor = document.createElement('div');
-  cursor.className = 'custom-cursor';
-  document.body.appendChild(cursor);
-
-  const cursorDot = document.createElement('div');
-  cursorDot.className = 'cursor-dot';
-  document.body.appendChild(cursorDot);
-
-  // 添加样式
-  const style = document.createElement('style');
-  style.textContent = `
-    .custom-cursor {
-      width: 32px;
-      height: 32px;
-      border: 1px solid rgba(0, 255, 136, 0.2);
-      border-radius: 50%;
-      position: fixed;
-      pointer-events: none;
-      z-index: 9999;
-      transition: transform 0.15s ease, opacity 0.15s ease, width 0.3s ease, height 0.3s ease;
-      transform: translate(-50%, -50%);
-      mix-blend-mode: difference;
-    }
-
-    .cursor-dot {
-      width: 4px;
-      height: 4px;
-      background: var(--color-accent);
-      border-radius: 50%;
-      position: fixed;
-      pointer-events: none;
-      z-index: 9999;
-      transform: translate(-50%, -50%);
-      transition: transform 0.1s ease;
-    }
-
-    .custom-cursor.hover {
-      width: 48px;
-      height: 48px;
-      border-color: rgba(0, 255, 136, 0.3);
-    }
-
-    .cursor-dot.hover {
-      transform: translate(-50%, -50%) scale(1.2);
-    }
-
-    .custom-cursor.clicking {
-      transform: translate(-50%, -50%) scale(0.9);
-    }
-  `;
-  document.head.appendChild(style);
-
-  let mouseX = 0, mouseY = 0;
-  let cursorX = 0, cursorY = 0;
-
-  document.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-
-    // 立即更新小点位置
-    cursorDot.style.left = mouseX + 'px';
-    cursorDot.style.top = mouseY + 'px';
-  });
-
-  function animateCursor() {
-    cursorX += (mouseX - cursorX) * 0.15;
-    cursorY += (mouseY - cursorY) * 0.15;
-
-    cursor.style.left = cursorX + 'px';
-    cursor.style.top = cursorY + 'px';
-
-    requestAnimationFrame(animateCursor);
-  }
-
-  animateCursor();
-
-  // 悬停效果
-  const hoverElements = document.querySelectorAll('a, button, .project-card, .role-card, .tool-item');
-  hoverElements.forEach(el => {
-    el.addEventListener('mouseenter', () => {
-      cursor.classList.add('hover');
-      cursorDot.classList.add('hover');
-    });
-    el.addEventListener('mouseleave', () => {
-      cursor.classList.remove('hover');
-      cursorDot.classList.remove('hover');
-    });
-  });
-
-  // 点击效果
-  document.addEventListener('mousedown', () => {
-    cursor.classList.add('clicking');
-  });
-
-  document.addEventListener('mouseup', () => {
-    cursor.classList.remove('clicking');
-  });
-}
-
-// ========== 滚动进度条 ==========
-const progressBar = document.createElement('div');
-progressBar.className = 'scroll-progress';
-document.body.appendChild(progressBar);
-
-const progressStyle = document.createElement('style');
-progressStyle.textContent = `
-  .scroll-progress {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 0%;
-    height: 2px;
-    background: var(--color-gradient-1);
-    z-index: 10001;
-    transition: width 0.1s ease;
-  }
-`;
-document.head.appendChild(progressStyle);
-
-window.addEventListener('scroll', () => {
-  const scrollTop = window.scrollY;
-  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-  const scrollPercent = (scrollTop / docHeight) * 100;
-  progressBar.style.width = scrollPercent + '%';
-});
-
-// ========== 卡片倾斜效果 ==========
-if (window.innerWidth > 768) {
-  const cards = document.querySelectorAll('.role-card, .project-card, .tool-category');
-
-  cards.forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-
-      const rotateX = (y - centerY) / 20;
-      const rotateY = (centerX - x) / 20;
-
-      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-2px)`;
-    });
-
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
-    });
-  });
-}
-
-// ========== 文字渐显动画 ==========
-function animateTextOnScroll() {
-  const textElements = document.querySelectorAll('.about-text, .timeline-desc, .project-desc, .role-desc, .skill-desc');
-
-  const textObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.style.opacity = '1';
-        entry.target.style.transform = 'translateY(0)';
-        textObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
-
-  textElements.forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(10px)';
-    el.style.transition = 'opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out)';
-    textObserver.observe(el);
-  });
-}
-
-// 页面加载后初始化文字动画
-window.addEventListener('load', () => {
-  setTimeout(animateTextOnScroll, 500);
-});
-
-// ========== 滚动时元素发光效果 ==========
-function addGlowOnScroll() {
-  const glowElements = document.querySelectorAll('.section-title, .name-cn, .contact-heading');
-
-  const glowObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.style.textShadow = '0 0 10px rgba(0, 255, 136, 0.2)';
-        setTimeout(() => {
-          entry.target.style.textShadow = 'none';
-        }, 800);
-        glowObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.5 });
-
-  glowElements.forEach(el => {
-    el.style.transition = 'text-shadow 0.5s ease';
-    glowObserver.observe(el);
-  });
-}
-
-// 页面加载后初始化发光效果
-window.addEventListener('load', () => {
-  setTimeout(addGlowOnScroll, 1000);
-});
-
-console.log('孙子童个人网站已加载完成 - 增强版');
+const loadingMask = document.querySelector('.loading-mask');
+if (motion.matches) loadingMask.remove();
+else setTimeout(() => loadingMask.remove(), 2900);
