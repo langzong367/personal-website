@@ -8,7 +8,7 @@ const header = document.querySelector('.site-header');
 const hero = document.querySelector('.hero');
 const heroStage = document.querySelector('.hero-stage');
 const heroMedia = document.querySelector('.hero-media');
-const portrait = document.querySelector('.hero-portrait img');
+const portrait = document.querySelector('.hero-photo');
 const veil = document.querySelector('.hero-veil');
 const corners = [...document.querySelectorAll('.hero-corner')];
 const signature = document.querySelector('.hero-signature');
@@ -19,18 +19,20 @@ inkPaths.forEach((path, i) => {
   path.style.strokeDashoffset = inkLengths[i];
 });
 const inkTotal = inkLengths.reduce((sum, length) => sum + length, 0);
-const signatureImage = signature.querySelector('image');
+const signatureFinish = signature.querySelector('.signature-finish');
+let inkProgress = 0;
+let inkTime = 0;
 function writeSignature(progress) {
   const amount = clamp((progress - .3) / .55);
   let remaining = amount * inkTotal;
   inkPaths.forEach((path, i) => {
     const stroke = clamp(remaining / inkLengths[i]);
-    const eased = stroke - Math.sin(stroke * 2 * Math.PI) * .045;
-    path.style.strokeDashoffset = inkLengths[i] * (1 - eased);
+    path.style.strokeDashoffset = inkLengths[i] * (1 - stroke);
+    path.style.opacity = String(clamp(stroke * inkLengths[i] / 12));
     remaining -= inkLengths[i];
   });
-  if (amount === 1) signatureImage.removeAttribute('mask');
-  else signatureImage.setAttribute('mask', 'url(#signature-ink)');
+  const finish = clamp((amount - .92) / .08);
+  signatureFinish.setAttribute('opacity', String(finish * finish * (3 - 2 * finish)));
 }
 const scrollProgress = document.querySelector('.scroll-progress');
 const projectCards = [...document.querySelectorAll('.project-card')];
@@ -201,29 +203,36 @@ const mosaics = [...document.querySelectorAll('.mosaic-image')].map(element => {
   return { element, tiles };
 });
 
-function renderScroll() {
+function renderScroll(time = performance.now()) {
   framePending = false;
   const height = window.innerHeight;
   const heroRect = hero.getBoundingClientRect();
   const travel = Math.max(1, heroRect.height - heroStage.offsetHeight);
   const p = motion.matches ? 0 : clamp(-heroRect.top / travel);
-  const q = clamp(p / .3);
+  const elapsed = Math.min(64, Math.max(0, time - inkTime));
+  inkTime = time;
+  inkProgress += (p - inkProgress) * (1 - Math.exp(-elapsed / 150));
+  if (Math.abs(p - inkProgress) < .0001 || motion.matches) inkProgress = p;
+  const smooth = value => { const t = clamp(value); return t * t * t * (t * (t * 6 - 15) + 10); };
+  const q = smooth(inkProgress / .3);
   const nextCardTops = projectCards.map((_, i) => projectCards[i + 1]?.getBoundingClientRect().top ?? Infinity);
   const mosaicProgress = mosaics.map(({ element }) => motion.matches ? 1 : clamp((height * .92 - element.getBoundingClientRect().top) / (height * .65)));
   const total = document.documentElement.scrollHeight - height;
   header.classList.toggle('is-scrolled', window.scrollY > 80);
   document.querySelector('#ambient-field').style.transform = motion.matches ? 'none' : `translateY(${Math.sin(window.scrollY / 1800) * 28}px)`;
   scrollProgress.style.transform = `scaleX(${total > 0 ? clamp(window.scrollY / total) : 0})`;
-  heroMedia.style.clipPath = `inset(${26 * q}% ${32 * q}% ${26 * q}% ${32 * q}% round ${6 * q}px)`;
+  document.querySelector('.hero-marquee').style.opacity = String(q);
   portrait.style.transform = `scale(${1 - .38 * q})`;
-  veil.style.opacity = String(.28 * q);
+  portrait.classList.toggle('is-animating', !motion.matches && heroRect.bottom > 0 && heroRect.top <= 0);
+  veil.style.opacity = '0';
   corners.forEach(corner => {
-    corner.style.opacity = String(1 - clamp(p / .2));
-    corner.style.transform = `translateY(${18 * clamp(p / .2)}px)`;
+    corner.style.opacity = String(1 - smooth(inkProgress / .18));
+    corner.style.transform = `translateY(${18 * smooth(inkProgress / .18)}px)`;
   });
   document.querySelector('.hero-work-link').tabIndex = p > .2 ? -1 : 0;
-  signature.style.opacity = String(clamp((p - .27) / .03));
-  writeSignature(p);
+  signature.style.opacity = String(smooth((inkProgress - .27) / .04));
+  writeSignature(inkProgress);
+  if (inkProgress !== p) scheduleFrame();
   projectCards.forEach((card, index) => {
     const amount = motion.matches || mobile.matches ? 0 : clamp((height * .74 - nextCardTops[index]) / (height * .5));
     card.style.setProperty('--stack-scale', 1 - amount * .035);

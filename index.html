@@ -8,7 +8,7 @@
   <meta name="description" content="孙子童，6年+产品与UI/UX经验。金融跨端体验、复杂B端系统、AI辅助设计。精选掌上银行家、首创安全生产、MTS质检与邮e助案例。">
   <link rel="icon" href="assets/portrait-2026.jpg" type="image/jpeg">
   <link rel="preload" href="assets/fonts/space-grotesk-bold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=20260930-cutout-2">
   <script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js"}}</script>
   <noscript><style>.loading-mask{display:none}.hero{height:auto!important}.hero-stage{position:relative!important}.hero-media{clip-path:none!important}.hero-marquee,.hero-signature{display:none}.letter-detail{opacity:1!important;transform:none!important}.letter-cell{min-height:260px}.letter-glyph{opacity:.1!important}.mobile-menu{display:flex!important}.menu-toggle{display:none!important}</style></noscript>
 </head>
@@ -26,11 +26,11 @@
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="hero-stage">
         <div class="hero-marquee" aria-hidden="true"><div class="marquee-row"><div><span>DESIGNING CLARITY · SUN ZITONG · PRODUCT EXPERIENCE · </span><span>DESIGNING CLARITY · SUN ZITONG · PRODUCT EXPERIENCE · </span></div></div><div class="marquee-row reverse"><div><span>FROM COMPLEXITY TO CLARITY · HUMAN + AI · </span><span>FROM COMPLEXITY TO CLARITY · HUMAN + AI · </span></div></div></div>
-        <div class="hero-media"><div class="hero-portrait"><img src="assets/portrait-2026.jpg" alt="孙子童，佩戴眼镜、身穿黑色上衣" width="1086" height="1448" fetchpriority="high"></div><div class="hero-veil" aria-hidden="true"></div><div class="hero-corner hero-left"><p>PRODUCT &amp; UX DESIGNER</p><h1 id="hero-title">孙子童<span>SUN ZITONG</span></h1></div><div class="hero-corner hero-right"><span class="accent-line" aria-hidden="true"></span><p data-en="Designing clarity.">将复杂业务，</p><p data-en="Building what matters.">转译为清晰体验。</p><a class="hero-work-link" href="#projects" data-en="Selected work ↗">精选项目 ↗</a></div></div>
+        <div class="hero-media"><div class="hero-portrait"><div class="hero-photo"><img src="assets/portrait-seated.png" alt="孙子童，身穿灰绿色衬衫和黑色领带的坐姿肖像" width="1024" height="1536" fetchpriority="high"></div></div><div class="hero-veil" aria-hidden="true"></div><div class="hero-corner hero-left"><p>PRODUCT &amp; UX DESIGNER</p><h1 id="hero-title">孙子童<span>SUN ZITONG</span></h1></div><div class="hero-corner hero-right"><span class="accent-line" aria-hidden="true"></span><p data-en="Designing clarity.">将复杂业务，</p><p data-en="Building what matters.">转译为清晰体验。</p><a class="hero-work-link" href="#projects" data-en="Selected work ↗">精选项目 ↗</a></div></div>
         <div class="hero-signature" aria-hidden="true">
           <svg class="signature-art" viewBox="0 0 1200 400" xmlns="http://www.w3.org/2000/svg">
             <defs><mask id="signature-ink" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="400">
-              <g fill="none" stroke="white" stroke-width="40" stroke-linecap="round" stroke-linejoin="round">
+              <g fill="none" stroke="white" stroke-width="46" stroke-linecap="round" stroke-linejoin="round">
                 <path data-ink d="M360 118 C456 62 395 69 342 84 C283 100 217 142 222 165 C223 188 306 173 332 187 C390 221 99 353 46 320 C5 278 258 208 399 187"/>
                 <path data-ink d="M400 185 C378 209 371 234 422 190 C401 230 451 199 471 181 L456 209 C480 185 496 170 496 189 C493 222 526 188 562 168 C620 141 535 212 535 214 C609 201 529 275 466 308 C415 346 519 278 610 197"/>
                 <path data-ink d="M613 184 C583 244 635 208 675 146"/>
@@ -42,8 +42,9 @@
                 <path data-ink d="M624 164 L624 165 M1065 195 L1065 196 M1084 194 L1084 195 M1103 192 L1103 193" stroke-width="16"/>
                 <path data-ink d="M1139 155 L1139 216 M1110 187 L1171 187" stroke-width="36"/>
               </g>
-            </mask></defs>
-            <image href="assets/signature-original.png" width="1200" height="400" mask="url(#signature-ink)"/>
+              <rect class="signature-finish" width="1200" height="400" fill="white" opacity="0"/>
+            </mask><filter id="signature-color" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="2"/><feGaussianBlur stdDeviation="1.2"/><feComponentTransfer><feFuncA type="linear" slope="4" intercept="-1.5"/></feComponentTransfer><feComposite in="SourceAlpha" operator="over" result="ink"/><feFlood flood-color="#ff5a1f"/><feComposite in2="ink" operator="in"/></filter></defs>
+            <image href="assets/signature-original.png" width="1200" height="400" mask="url(#signature-ink)" filter="url(#signature-color)"/>
           </svg>
         </div>
         <a class="hero-peek" href="#about"><span>01 / ABOUT ME</span><i data-lucide="arrow-down" aria-hidden="true"></i><span>DESIGN × PRODUCT × AI</span></a>
@@ -241,7 +242,7 @@
       </article></div></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="js/vendor/lucide.min.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=20260930-cutout-2"></script>
   <script type="module" src="js/scene.js"></script>
 </body>
 </html>
