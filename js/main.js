@@ -119,7 +119,17 @@ menuToggle.addEventListener('click', () => {
   menuToggle.setAttribute('aria-expanded', String(open));
   menuToggle.setAttribute('aria-label', open ? '关闭导航 / Close navigation' : '打开导航 / Open navigation');
 });
-menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => closeMenu()));
+menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+  const target = document.querySelector(link.hash);
+  if (target) {
+    target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+  }
+  closeMenu();
+}));
+header.addEventListener('focusout', event => {
+  if (!header.contains(event.relatedTarget)) closeMenu();
+});
 document.addEventListener('pointerdown', event => { if (!header.contains(event.target)) closeMenu(); });
 
 document.querySelectorAll('[data-reveal-title]').forEach(title => {
@@ -256,10 +266,15 @@ const stage = document.querySelector('.capability-stage');
 const capabilityList = document.querySelector('.capability-list');
 const capabilityCards = [...document.querySelectorAll('.capability-card')];
 let nativeIndex = 0;
-function selectNativeCapability(index) {
+function selectNativeCapability(index, behavior = motion.matches ? 'instant' : 'smooth') {
   nativeIndex = (index + capabilityCards.length) % capabilityCards.length;
-  capabilityCards[nativeIndex].scrollIntoView({ inline: 'center', block: 'nearest', behavior: motion.matches ? 'auto' : 'smooth' });
+  const bounds = capabilityCards[nativeIndex].getBoundingClientRect();
+  const listBounds = capabilityList.getBoundingClientRect();
+  capabilityList.scrollTo({ left: capabilityList.scrollLeft + bounds.left - listBounds.left - (listBounds.width - bounds.width) / 2, behavior });
+  capabilityCards.forEach((card, i) => card.setAttribute('aria-pressed', String(i === nativeIndex)));
+  document.querySelector('#capability-index').textContent = String(nativeIndex + 1).padStart(2, '0');
 }
+stage.addEventListener('capability-native', event => selectNativeCapability(event.detail, 'instant'));
 stage.querySelector('.previous').addEventListener('click', () => { if (stage.dataset.renderer !== 'three') selectNativeCapability(nativeIndex - 1); });
 stage.querySelector('.next').addEventListener('click', () => { if (stage.dataset.renderer !== 'three') selectNativeCapability(nativeIndex + 1); });
 capabilityCards.forEach((card, index) => card.addEventListener('click', () => { if (stage.dataset.renderer !== 'three') selectNativeCapability(index); }));
@@ -267,6 +282,7 @@ stage.addEventListener('keydown', event => {
   if (stage.dataset.renderer === 'three' || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
   event.preventDefault();
   selectNativeCapability(nativeIndex + (event.key === 'ArrowRight' ? 1 : -1));
+  if (capabilityCards.includes(document.activeElement)) capabilityCards[nativeIndex].focus({ preventScroll: true });
 });
 capabilityList.addEventListener('scroll', () => {
   if (stage.dataset.renderer === 'three') return;

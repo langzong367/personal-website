@@ -22,6 +22,7 @@ let target = 0;
 let frame = 0;
 let drag = null;
 let dragged = false;
+let focusSelection = false;
 const selected = () => ((Math.round(-target / step) % cards.length) + cards.length) % cards.length;
 
 function draw() {
@@ -39,24 +40,40 @@ function draw() {
   });
   document.querySelector('#capability-index').textContent = String(selected() + 1).padStart(2, '0');
   renderer.render(scene, camera);
+  if (focusSelection && cards[selected()].style.visibility === 'visible') {
+    cards[selected()].focus({ preventScroll: true });
+    focusSelection = false;
+  }
   if (rotation !== target) requestDraw();
 }
 function requestDraw() { if (!frame) frame = requestAnimationFrame(draw); }
-function move(delta) { target -= delta * step; requestDraw(); }
+function move(delta) {
+  focusSelection = cards.includes(document.activeElement);
+  target -= delta * step;
+  requestDraw();
+}
 
 function resize() {
   const native = mobile.matches;
+  const wasNative = stage.dataset.renderer === 'native';
+  const activeIndex = Math.max(0, cards.findIndex(card => card.getAttribute('aria-pressed') === 'true'));
   stage.dataset.renderer = native ? 'native' : 'three';
   stage.classList.toggle('is-3d', !native);
   list.classList.toggle('is-projected', !native);
   renderer.domElement.hidden = native;
   if (native) {
+    focusSelection = false;
     cards.forEach(card => {
-      if (card.parentElement !== list) projectedStyles.set(card, card.style.cssText);
-      list.append(card); card.removeAttribute('style'); card.tabIndex = 0;
+      if (card.parentElement !== list) {
+        projectedStyles.set(card, card.style.cssText);
+        list.append(card);
+      }
+      card.removeAttribute('style'); card.tabIndex = 0;
     });
+    if (!wasNative) stage.dispatchEvent(new CustomEvent('capability-native', { detail: activeIndex }));
     return;
   }
+  if (wasNative) rotation = target = -activeIndex * step;
   const width = stage.clientWidth;
   const height = stage.clientHeight;
   const radius = Math.min(430, width * .32);
