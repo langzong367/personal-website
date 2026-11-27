@@ -28,6 +28,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
     const photoScale = () => page.locator('.hero-photo').evaluate(el => new DOMMatrix(getComputedStyle(el).transform).a);
     await setHeroProgress(0);
     assert.equal(await page.locator('.hero-photo img').count(), 1);
+    await page.waitForFunction(() => Math.abs(new DOMMatrix(getComputedStyle(document.querySelector('.hero-photo')).transform).a - 1) < .001, null, { timeout: 5000 });
     assert.ok(Math.abs(await photoScale() - 1) < .001);
     await setHeroProgress(.18);
     assert.ok(await photoScale() < 1 && await photoScale() > .62);

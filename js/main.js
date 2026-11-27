@@ -9,7 +9,6 @@ const hero = document.querySelector('.hero');
 const heroStage = document.querySelector('.hero-stage');
 const heroMedia = document.querySelector('.hero-media');
 const portrait = document.querySelector('.hero-photo');
-const veil = document.querySelector('.hero-veil');
 const corners = [...document.querySelectorAll('.hero-corner')];
 const signature = document.querySelector('.hero-signature');
 const inkPaths = [...signature.querySelectorAll('[data-ink]')];
@@ -20,15 +19,37 @@ inkPaths.forEach((path, i) => {
 });
 const inkTotal = inkLengths.reduce((sum, length) => sum + length, 0);
 const signatureFinish = signature.querySelector('.signature-finish');
+const marquee = document.querySelector('.hero-marquee');
+const workLink = document.querySelector('.hero-work-link');
+const ambientField = document.querySelector('#ambient-field');
+// Hero progress follows the scroll position through a critically damped spring,
+// so discrete wheel ticks become continuous pen motion instead of start-stop jumps.
 let inkProgress = 0;
+let inkVelocity = 0;
 let inkTime = 0;
+const inkSpring = 10;
+function followScroll(target, time) {
+  const dt = inkTime ? Math.min(.05, Math.max(0, (time - inkTime) / 1000)) : 1 / 60;
+  inkTime = time;
+  const offset = inkProgress - target;
+  const decay = Math.exp(-inkSpring * dt);
+  const pull = inkVelocity + inkSpring * offset;
+  inkProgress = target + (offset + pull * dt) * decay;
+  inkVelocity = (inkVelocity - inkSpring * pull * dt) * decay;
+  if (motion.matches || (Math.abs(inkProgress - target) < .0002 && Math.abs(inkVelocity) < .002)) {
+    inkProgress = target;
+    inkVelocity = 0;
+  }
+}
 function writeSignature(progress) {
-  const amount = clamp((progress - .3) / .55);
+  // Gentle ease at both ends: the pen lifts off and lands softly, with an even pace in between.
+  const linear = clamp((progress - .3) / .55);
+  const amount = linear * .82 + linear * linear * (3 - 2 * linear) * .18;
   let remaining = amount * inkTotal;
   inkPaths.forEach((path, i) => {
     const stroke = clamp(remaining / inkLengths[i]);
     path.style.strokeDashoffset = inkLengths[i] * (1 - stroke);
-    path.style.opacity = String(clamp(stroke * inkLengths[i] / 12));
+    path.style.opacity = String(clamp(stroke * inkLengths[i] / 24));
     remaining -= inkLengths[i];
   });
   const finish = clamp((amount - .92) / .08);
@@ -37,6 +58,7 @@ function writeSignature(progress) {
 const scrollProgress = document.querySelector('.scroll-progress');
 const projectCards = [...document.querySelectorAll('.project-card')];
 let framePending = false;
+let frameIdle = true;
 let language = 'zh';
 
 const about = document.querySelector('.about');
@@ -111,7 +133,7 @@ const menu = document.querySelector('.mobile-menu');
 function closeMenu(returnFocus = false) {
   menu.classList.remove('is-open');
   menuToggle.setAttribute('aria-expanded', 'false');
-  menuToggle.setAttribute('aria-label', language === 'en' ? 'Open navigation' : '打开导航');
+  menuToggle.setAttribute('aria-label', '打开导航 / Open navigation');
   if (returnFocus) menuToggle.focus({ preventScroll: true });
 }
 menuToggle.addEventListener('click', () => {
@@ -210,7 +232,7 @@ const mosaics = [...document.querySelectorAll('.mosaic-image')].map(element => {
     return { element: tile, threshold: ((index * 37) % 97) / 97 };
   });
   element.append(cover);
-  return { element, tiles };
+  return { element, tiles, cleared: -1 };
 });
 
 function renderScroll(time = performance.now()) {
@@ -219,35 +241,37 @@ function renderScroll(time = performance.now()) {
   const heroRect = hero.getBoundingClientRect();
   const travel = Math.max(1, heroRect.height - heroStage.offsetHeight);
   const p = motion.matches ? 0 : clamp(-heroRect.top / travel);
-  const elapsed = Math.min(64, Math.max(0, time - inkTime));
-  inkTime = time;
-  inkProgress += (p - inkProgress) * (1 - Math.exp(-elapsed / 150));
-  if (Math.abs(p - inkProgress) < .0001 || motion.matches) inkProgress = p;
+  if (frameIdle) inkTime = 0;
+  followScroll(p, time);
   const smooth = value => { const t = clamp(value); return t * t * t * (t * (t * 6 - 15) + 10); };
   const q = smooth(inkProgress / .3);
   const nextCardTops = projectCards.map((_, i) => projectCards[i + 1]?.getBoundingClientRect().top ?? Infinity);
   const mosaicProgress = mosaics.map(({ element }) => motion.matches ? 1 : clamp((height * .92 - element.getBoundingClientRect().top) / (height * .65)));
   const total = document.documentElement.scrollHeight - height;
   header.classList.toggle('is-scrolled', window.scrollY > 80);
-  document.querySelector('#ambient-field').style.transform = motion.matches ? 'none' : `translateY(${Math.sin(window.scrollY / 1800) * 28}px)`;
+  ambientField.style.transform = motion.matches ? 'none' : `translateY(${Math.sin(window.scrollY / 1800) * 28}px)`;
   scrollProgress.style.transform = `scaleX(${total > 0 ? clamp(window.scrollY / total) : 0})`;
-  document.querySelector('.hero-marquee').style.opacity = String(q);
+  marquee.style.opacity = String(q);
   portrait.style.transform = `scale(${1 - .38 * q})`;
   portrait.classList.toggle('is-animating', !motion.matches && heroRect.bottom > 0 && heroRect.top <= 0);
-  veil.style.opacity = '0';
   corners.forEach(corner => {
     corner.style.opacity = String(1 - smooth(inkProgress / .18));
     corner.style.transform = `translateY(${18 * smooth(inkProgress / .18)}px)`;
   });
-  document.querySelector('.hero-work-link').tabIndex = p > .2 ? -1 : 0;
-  signature.style.opacity = String(smooth((inkProgress - .27) / .04));
+  workLink.tabIndex = p > .2 ? -1 : 0;
+  signature.style.opacity = String(smooth((inkProgress - .24) / .08));
   writeSignature(inkProgress);
-  if (inkProgress !== p) scheduleFrame();
+  frameIdle = inkProgress === p;
+  if (!frameIdle) scheduleFrame();
   projectCards.forEach((card, index) => {
     const amount = motion.matches || mobile.matches ? 0 : clamp((height * .74 - nextCardTops[index]) / (height * .5));
     card.style.setProperty('--stack-scale', 1 - amount * .035);
   });
-  mosaics.forEach(({ tiles }, index) => tiles.forEach(tile => tile.element.classList.toggle('is-cleared', mosaicProgress[index] >= tile.threshold)));
+  mosaics.forEach((mosaic, index) => {
+    if (mosaic.cleared === mosaicProgress[index]) return;
+    mosaic.cleared = mosaicProgress[index];
+    mosaic.tiles.forEach(tile => tile.element.classList.toggle('is-cleared', mosaic.cleared >= tile.threshold));
+  });
 }
 function scheduleFrame() {
   if (framePending) return;
